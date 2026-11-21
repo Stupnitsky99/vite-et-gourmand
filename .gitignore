@@ -30,3 +30,5 @@ Thumbs.db
 # Testing
 /coverage/
 .phpunit.result.cache
+# Node.js dependencies
+/node_modules/

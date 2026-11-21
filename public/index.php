@@ -2,23 +2,18 @@
 
 declare(strict_types=1);
 
-$pageTitle = 'Vite & Gourmand';
+require_once __DIR__ . '/../app/controllers/HomeController.php';
 
-?>
+$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+switch ($uri) {
+    case '/':
+        $controller = new HomeController();
+        $controller->index();
+        break;
 
-    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
-</head>
-<body>
-
-    <h1>Bienvenue chez Vite & Gourmand</h1>
-
-    <p>Votre traiteur à Bordeaux depuis 25 ans.</p>
-
-</body>
-</html>
+    default:
+        http_response_code(404);
+        echo '404 - Page introuvable';
+        break;
+}
