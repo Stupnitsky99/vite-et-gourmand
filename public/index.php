@@ -2,23 +2,64 @@
 
 declare(strict_types=1);
 
+// =====================================
+// CHARGEMENT DES CONTROLEURS
+// =====================================
+
 require_once __DIR__ . '/../app/controllers/AuthController.php';
 require_once __DIR__ . '/../app/controllers/HomeController.php';
 require_once __DIR__ . '/../app/controllers/MenuController.php';
+require_once __DIR__ . '/../app/controllers/OrderController.php';
+require_once __DIR__ . '/../app/controllers/DeliveryController.php';
 
-$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+// =====================================
+// RECUPERATION DE LA REQUETE
+// =====================================
+
+$uri = parse_url(
+    $_SERVER['REQUEST_URI'],
+    PHP_URL_PATH
+);
+
 $method = $_SERVER['REQUEST_METHOD'];
 
-// Routes d'authentification
-if (in_array($uri, ['/register', '/login', '/logout'], true)) {
-    $authController = new AuthController();
+// =====================================
+// PAGE DE CONNEXION
+// =====================================
+
+if ($uri === '/connexion') {
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        echo 'Méthode non autorisée.';
+        exit;
+    }
+
+    $controller = new AuthController();
+    $controller->showLogin();
+    exit;
+}
+
+// =====================================
+// AUTHENTIFICATION
+// =====================================
+
+if (in_array(
+    $uri,
+    ['/register', '/login', '/logout'],
+    true
+)) {
+    $controller = new AuthController();
 
     if ($uri === '/register' && $method === 'POST') {
-        $authController->register();
+        $controller->register();
+
     } elseif ($uri === '/login' && $method === 'POST') {
-        $authController->login();
+        $controller->login();
+
     } elseif ($uri === '/logout' && $method === 'POST') {
-        $authController->logout();
+        $controller->logout();
+
     } else {
         http_response_code(405);
         header('Allow: POST');
@@ -28,9 +69,37 @@ if (in_array($uri, ['/register', '/login', '/logout'], true)) {
     exit;
 }
 
+// =====================================
+// API : DEVIS DE LIVRAISON
+// =====================================
 
- // Route de détail d'un menu
-if (preg_match('#^/menus/([1-9][0-9]*)$#', $uri, $matches)) {
+if ($uri === '/api/livraison/devis') {
+    if ($method !== 'POST') {
+        http_response_code(405);
+        header('Allow: POST');
+        header('Content-Type: application/json; charset=utf-8');
+
+        echo json_encode([
+            'error' => 'Méthode non autorisée.'
+        ], JSON_UNESCAPED_UNICODE);
+
+        exit;
+    }
+
+    $controller = new DeliveryController();
+    $controller->quote();
+    exit;
+}
+
+// =====================================
+// DETAIL D'UN MENU
+// =====================================
+
+if (preg_match(
+    '#^/menus/([1-9][0-9]*)$#',
+    $uri,
+    $matches
+)) {
     if ($method !== 'GET') {
         http_response_code(405);
         header('Allow: GET');
@@ -43,10 +112,133 @@ if (preg_match('#^/menus/([1-9][0-9]*)$#', $uri, $matches)) {
     exit;
 }
 
+// =====================================
+// FORMULAIRE DE COMMANDE
+// =====================================
 
-// Routes principales
+if (preg_match(
+    '#^/menus/([1-9][0-9]*)/commander$#',
+    $uri,
+    $matches
+)) {
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        echo 'Méthode non autorisée.';
+        exit;
+    }
+
+    $controller = new OrderController();
+    $controller->create((int) $matches[1]);
+    exit;
+}
+
+// =====================================
+// LISTE ET CREATION DES COMMANDES
+// =====================================
+
+if ($uri === '/commandes') {
+    $controller = new OrderController();
+
+    if ($method === 'GET') {
+        $controller->index();
+
+    } elseif ($method === 'POST') {
+        $controller->store();
+
+    } else {
+        http_response_code(405);
+        header('Allow: GET, POST');
+        echo 'Méthode non autorisée.';
+    }
+
+    exit;
+}
+
+// =====================================
+// MODIFICATION D'UNE COMMANDE
+// =====================================
+
+if (preg_match(
+    '#^/commandes/([1-9][0-9]*)/modifier$#',
+    $uri,
+    $matches
+)) {
+    $controller = new OrderController();
+    $orderId = (int) $matches[1];
+
+    if ($method === 'GET') {
+        // Afficher le formulaire de modification.
+        $controller->edit($orderId);
+
+    } elseif ($method === 'POST') {
+        // Enregistrer les modifications.
+        $controller->update($orderId);
+
+    } else {
+        http_response_code(405);
+        header('Allow: GET, POST');
+        echo 'Méthode non autorisée.';
+    }
+
+    exit;
+}
+
+// =====================================
+// ANNULATION D'UNE COMMANDE
+// =====================================
+
+if (preg_match(
+    '#^/commandes/([1-9][0-9]*)/annuler$#',
+    $uri,
+    $matches
+)) {
+    if ($method !== 'POST') {
+        http_response_code(405);
+        header('Allow: POST');
+        echo 'Méthode non autorisée.';
+        exit;
+    }
+
+    $controller = new OrderController();
+    $controller->cancel((int) $matches[1]);
+    exit;
+}
+
+// =====================================
+// DETAIL D'UNE COMMANDE
+// =====================================
+
+if (preg_match(
+    '#^/commandes/([1-9][0-9]*)$#',
+    $uri,
+    $matches
+)) {
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        echo 'Méthode non autorisée.';
+        exit;
+    }
+
+    $controller = new OrderController();
+    $controller->show((int) $matches[1]);
+    exit;
+}
+
+// =====================================
+// ROUTES PRINCIPALES
+// =====================================
+
 switch ($uri) {
     case '/':
+        if ($method !== 'GET') {
+            http_response_code(405);
+            header('Allow: GET');
+            echo 'Méthode non autorisée.';
+            break;
+        }
+
         $controller = new HomeController();
         $controller->index();
         break;
