@@ -18,38 +18,59 @@ function e(mixed $value): string
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
     <title><?= e($pageTitle) ?> - Vite & Gourmand</title>
 
-    <link href="/assets/bootstrap/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link
+        href="/assets/bootstrap/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
 </head>
 
 <body class="bg-light">
 
 <nav class="navbar navbar-dark bg-dark">
+
     <div class="container-fluid px-4">
+
         <a class="navbar-brand" href="/employe">
             Vite & Gourmand | Employé
         </a>
+
     </div>
+
 </nav>
 
 <main class="container-fluid px-4 py-5">
 
     <div class="d-flex flex-wrap gap-2 mb-4">
 
-        <a href="/employe" class="btn btn-outline-primary">
+        <a href="/employe"
+           class="btn btn-outline-primary">
             Commandes
         </a>
 
-        <a href="/employe/menus" class="btn btn-primary">
+        <a href="/employe/menus"
+           class="btn btn-primary">
             Gestion des menus
         </a>
 
-        <a href="/employe/plats" class="btn btn-outline-primary">
+        <a href="/employe/plats"
+           class="btn btn-outline-primary">
             Gestion des plats
+        </a>
+
+        <a href="/employe/horaires"
+           class="btn btn-outline-primary">
+            Gestion des horaires
+        </a>
+
+        <a href="/employe/avis"
+           class="btn btn-outline-primary">
+            Gestion des avis
         </a>
 
     </div>
@@ -87,6 +108,7 @@ function e(mixed $value): string
                 <table class="table table-hover align-middle">
 
                     <thead class="table-dark">
+
                         <tr>
                             <th>ID</th>
                             <th>Titre</th>
@@ -97,6 +119,7 @@ function e(mixed $value): string
                             <th>Stock</th>
                             <th>Actions</th>
                         </tr>
+
                     </thead>
 
                     <tbody>
@@ -105,29 +128,39 @@ function e(mixed $value): string
 
                         <tr>
 
-                            <td><?= (int) $menu['id'] ?></td>
+                            <td>
+                                <?= (int) $menu['id'] ?>
+                            </td>
 
                             <td>
+
                                 <strong>
                                     <?= e($menu['titre']) ?>
                                 </strong>
+
                             </td>
 
-                            <td><?= e($menu['theme']) ?></td>
+                            <td>
+                                <?= e($menu['theme']) ?>
+                            </td>
 
-                            <td><?= e($menu['regime']) ?></td>
+                            <td>
+                                <?= e($menu['regime']) ?>
+                            </td>
 
                             <td>
                                 <?= (int) $menu['nombre_personnes_min'] ?>
                             </td>
 
                             <td>
+
                                 <?= number_format(
                                     (float) $menu['prix'],
                                     2,
                                     ',',
                                     ' '
                                 ) ?> €
+
                             </td>
 
                             <td>
@@ -159,6 +192,13 @@ function e(mixed $value): string
                                         Modifier
                                     </a>
 
+                                    <a
+                                        href="/employe/menus/<?= (int) $menu['id'] ?>/images"
+                                        class="btn btn-outline-primary btn-sm"
+                                    >
+                                        Images
+                                    </a>
+
                                     <form
                                         method="POST"
                                         action="/employe/menus/<?= (int) $menu['id'] ?>/supprimer"
@@ -188,9 +228,12 @@ function e(mixed $value): string
                     <?php if (!$menus): ?>
 
                         <tr>
-                            <td colspan="8" class="text-center py-4">
+
+                            <td colspan="8"
+                                class="text-center py-4">
                                 Aucun menu enregistré.
                             </td>
+
                         </tr>
 
                     <?php endif; ?>
