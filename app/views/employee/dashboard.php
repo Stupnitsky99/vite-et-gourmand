@@ -68,6 +68,37 @@ $labels = [
         Bienvenue <?= e($_SESSION['user_prenom'] ?? '') ?>
     </p>
 
+    <!-- Navigation employé -->
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+
+        <a href="/employe"
+           class="btn btn-primary">
+            Commandes
+        </a>
+
+        <a href="/employe/menus"
+           class="btn btn-outline-primary">
+            Gestion des menus
+        </a>
+
+        <a href="/employe/plats"
+           class="btn btn-outline-primary">
+            Gestion des plats
+        </a>
+
+        <a href="/employe/horaires"
+           class="btn btn-outline-primary">
+            Gestion des horaires
+        </a>
+
+        <a href="/employe/avis"
+           class="btn btn-outline-primary">
+            Gestion des avis
+        </a>
+
+    </div>
+
     <!-- Statistiques -->
 
     <div class="row g-3 mb-5">
@@ -207,6 +238,7 @@ $labels = [
                             </td>
 
                             <td>
+
                                 <strong>
                                     <?= e($order['prenom']) ?>
                                     <?= e($order['nom']) ?>
@@ -219,6 +251,7 @@ $labels = [
                                 <div class="small">
                                     <?= e($order['telephone']) ?>
                                 </div>
+
                             </td>
 
                             <td>
@@ -230,6 +263,7 @@ $labels = [
                             </td>
 
                             <td>
+
                                 <?= e($order['date_prestation']) ?>
 
                                 <div class="small">
@@ -239,24 +273,31 @@ $labels = [
                                 <div class="small text-muted">
                                     <?= e($order['adresse_livraison']) ?>
                                 </div>
+
                             </td>
 
                             <td>
+
                                 <?= number_format(
                                     (float) $order['prix_total'],
                                     2,
                                     ',',
                                     ' '
                                 ) ?> €
+
                             </td>
 
                             <td>
+
                                 <span class="badge text-bg-secondary">
+
                                     <?= e(
                                         $labels[$order['statut']]
                                         ?? $order['statut']
                                     ) ?>
+
                                 </span>
+
                             </td>
 
                             <td>
@@ -311,21 +352,21 @@ $labels = [
                                 <?php endif; ?>
 
                                 <?php if (in_array(
-                                        $order['statut'],
-                                        Employee::CANCELLABLE_STATUSES,
-                                        true
-                                    )): ?>
+                                    $order['statut'],
+                                    Employee::CANCELLABLE_STATUSES,
+                                    true
+                                )): ?>
 
-                                        <button
-                                            type="button"
-                                            class="btn btn-outline-danger btn-sm mt-2"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#cancelModal<?= (int) $order['id'] ?>"
-                                        >
-                                            Annuler
-                                        </button>
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm mt-2"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#cancelModal<?= (int) $order['id'] ?>"
+                                    >
+                                        Annuler
+                                    </button>
 
-                                    <?php endif; ?>
+                                <?php endif; ?>
 
                             </td>
 
@@ -422,6 +463,7 @@ $labels = [
                                     class="form-select"
                                     required
                                 >
+
                                     <option value="">
                                         Sélectionner
                                     </option>
@@ -433,6 +475,7 @@ $labels = [
                                     <option value="email">
                                         Email
                                     </option>
+
                                 </select>
 
                             </div>
