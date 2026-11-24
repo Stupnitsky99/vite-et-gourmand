@@ -11,6 +11,7 @@ require_once __DIR__ . '/../app/controllers/HomeController.php';
 require_once __DIR__ . '/../app/controllers/MenuController.php';
 require_once __DIR__ . '/../app/controllers/OrderController.php';
 require_once __DIR__ . '/../app/controllers/DeliveryController.php';
+require_once __DIR__ . '/../app/controllers/EmployeeController.php';
 
 // =====================================
 // RECUPERATION DE LA REQUETE
@@ -223,6 +224,55 @@ if (preg_match(
 
     $controller = new OrderController();
     $controller->show((int) $matches[1]);
+    exit;
+}
+
+// =====================================
+// ESPACE EMPLOYE
+// =====================================
+
+if ($uri === '/employe') {
+
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        exit;
+    }
+
+    $controller = new EmployeeController();
+    $controller->index();
+    exit;
+}
+
+if (preg_match(
+    '#^/employe/commandes/([1-9][0-9]*)/statut$#',
+    $uri,
+    $matches
+)) {
+    if ($method !== 'POST') {
+        http_response_code(405);
+        header('Allow: POST');
+        exit;
+    }
+
+    $controller = new EmployeeController();
+    $controller->updateStatus((int) $matches[1]);
+    exit;
+}
+
+if (preg_match(
+    '#^/employe/commandes/([1-9][0-9]*)/annuler$#',
+    $uri,
+    $matches
+)) {
+    if ($method !== 'POST') {
+        http_response_code(405);
+        header('Allow: POST');
+        exit;
+    }
+
+    $controller = new EmployeeController();
+    $controller->cancel((int) $matches[1]);
     exit;
 }
 

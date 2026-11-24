@@ -11,6 +11,7 @@ class AuthController
         $this->userModel = new User();
     }
 
+    // Inscrire un nouvel utilisateur
     public function register(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -59,6 +60,14 @@ class AuthController
         echo 'Inscription réussie.';
     }
 
+    // Déterminer la destination selon le rôle
+    private function getDestination(string $role): string
+    {
+        return match ($role) {
+            'employe' => '/employe',
+            default => '/menus'
+        };
+    }
 
     // Afficher le formulaire de connexion
     public function showLogin(): void
@@ -68,14 +77,18 @@ class AuthController
         }
 
         if (!empty($_SESSION['user_id'])) {
-            header('Location: /menus');
+
+            $destination = $this->getDestination(
+                $_SESSION['user_role'] ?? ''
+            );
+
+            header('Location: ' . $destination);
             exit;
         }
 
         require __DIR__ . '/../views/auth/login.php';
     }
 
-    
     // Authentifier un utilisateur
     public function login(): void
     {
@@ -139,6 +152,7 @@ class AuthController
         // Renouveler l'identifiant de session
         session_regenerate_id(true);
 
+        // Enregistrer les informations de l'utilisateur
         $_SESSION['user_id'] = (int) $user['id'];
         $_SESSION['user_role'] = $user['role'];
         $_SESSION['user_prenom'] = $user['prenom'];
@@ -146,40 +160,49 @@ class AuthController
         // Invalider le jeton de connexion
         unset($_SESSION['login_csrf_token']);
 
-        header('Location: /menus', true, 303);
+        // Renouveler le jeton CSRF
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+        // Rediriger selon le rôle
+        $destination = $this->getDestination($user['role']);
+
+        header('Location: ' . $destination, true, 303);
         exit;
     }
 
-
+    // Déconnecter un utilisateur
     public function logout(): void
-{
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        http_response_code(405);
-        return;
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            header('Allow: POST');
+            return;
+        }
+
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        // Supprimer les données de session
+        $_SESSION = [];
+
+        // Supprimer le cookie de session
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+
+            setcookie(session_name(), '', [
+                'expires' => time() - 3600,
+                'path' => $params['path'],
+                'domain' => $params['domain'],
+                'secure' => $params['secure'],
+                'httponly' => $params['httponly'],
+                'samesite' => $params['samesite'] ?? 'Lax',
+            ]);
+        }
+
+        session_destroy();
+
+        header('Location: /', true, 303);
+        exit;
     }
-
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-
-    $_SESSION = [];
-
-    if (ini_get('session.use_cookies')) {
-        $params = session_get_cookie_params();
-
-        setcookie(session_name(), '', [
-            'expires' => time() - 3600,
-            'path' => $params['path'],
-            'domain' => $params['domain'],
-            'secure' => $params['secure'],
-            'httponly' => $params['httponly'],
-            'samesite' => $params['samesite'] ?? 'Lax',
-        ]);
-    }
-
-    session_destroy();
-
-    header('Location: /');
-    exit;
-}
 }
