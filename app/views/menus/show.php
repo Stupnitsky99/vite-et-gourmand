@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 $escape = static fn ($value): string =>
@@ -9,6 +10,9 @@ $categories = [
     'plat' => 'Plats principaux',
     'dessert' => 'Desserts',
 ];
+
+$menuId = (int) $menu['id'];
+$stockDisponible = (int) $menu['stock_disponible'];
 ?>
 
 <main class="container py-5">
@@ -76,7 +80,7 @@ $categories = [
                                                     )) ?>
                                                 </p>
 
-                                                <!-- Allergenes du plat -->
+                                                <!-- Allergènes du plat -->
                                                 <div class="mt-3">
 
                                                     <p class="small mb-1">
@@ -190,16 +194,30 @@ $categories = [
 
                     <p>
                         <strong>Disponibilité :</strong>
-                        <?= (int) $menu['stock_disponible'] ?>
+                        <?= $stockDisponible ?>
                     </p>
 
-                    <button
-                        type="button"
-                        class="btn btn-primary w-100"
-                        disabled
-                    >
-                        Commander prochainement
-                    </button>
+                    <!-- Bouton de commande -->
+                    <?php if ($stockDisponible > 0): ?>
+
+                        <a
+                            href="/menus/<?= $menuId ?>/commander"
+                            class="btn btn-primary w-100"
+                        >
+                            Commander ce menu
+                        </a>
+
+                    <?php else: ?>
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary w-100"
+                            disabled
+                        >
+                            Menu indisponible
+                        </button>
+
+                    <?php endif; ?>
 
                 </div>
 

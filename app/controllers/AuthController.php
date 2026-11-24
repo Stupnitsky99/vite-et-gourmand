@@ -59,25 +59,29 @@ class AuthController
         echo 'Inscription réussie.';
     }
 
+
+    // Afficher le formulaire de connexion
+    public function showLogin(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!empty($_SESSION['user_id'])) {
+            header('Location: /menus');
+            exit;
+        }
+
+        require __DIR__ . '/../views/auth/login.php';
+    }
+
+    
+    // Authentifier un utilisateur
     public function login(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405);
-            return;
-        }
-
-        $email = strtolower(trim($_POST['email'] ?? ''));
-        $password = $_POST['mot_de_passe'] ?? '';
-
-        $user = $this->userModel->findByEmail($email);
-
-        if (
-            !$user ||
-            !(bool) $user['actif'] ||
-            !password_verify($password, $user['mot_de_passe'])
-        ) {
-            http_response_code(401);
-            echo 'Identifiants incorrects.';
+            header('Allow: POST');
             return;
         }
 
@@ -85,14 +89,67 @@ class AuthController
             session_start();
         }
 
+        // Protection CSRF
+        $token = $_POST['csrf_token'] ?? null;
+
+        if (
+            !is_string($token) ||
+            !isset($_SESSION['login_csrf_token']) ||
+            !hash_equals(
+                $_SESSION['login_csrf_token'],
+                $token
+            )
+        ) {
+            http_response_code(403);
+            echo 'Jeton de sécurité invalide.';
+            return;
+        }
+
+        $email = strtolower(trim(
+            (string) ($_POST['email'] ?? '')
+        ));
+
+        $password = $_POST['mot_de_passe'] ?? '';
+
+        if (
+            !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+            !is_string($password) ||
+            $password === ''
+        ) {
+            http_response_code(422);
+            echo 'Informations de connexion invalides.';
+            return;
+        }
+
+        $user = $this->userModel->findByEmail($email);
+
+        if (
+            !$user ||
+            !(bool) $user['actif'] ||
+            !password_verify(
+                $password,
+                $user['mot_de_passe']
+            )
+        ) {
+            http_response_code(401);
+            echo 'Identifiants incorrects.';
+            return;
+        }
+
+        // Renouveler l'identifiant de session
         session_regenerate_id(true);
 
         $_SESSION['user_id'] = (int) $user['id'];
         $_SESSION['user_role'] = $user['role'];
         $_SESSION['user_prenom'] = $user['prenom'];
 
-        echo 'Connexion réussie.';
+        // Invalider le jeton de connexion
+        unset($_SESSION['login_csrf_token']);
+
+        header('Location: /menus', true, 303);
+        exit;
     }
+
 
     public function logout(): void
 {
