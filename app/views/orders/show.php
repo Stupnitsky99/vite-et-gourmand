@@ -327,6 +327,35 @@ $csrfToken = $_SESSION['csrf_token'];
 
                 </div>
             </section>
+<!-- Modification de la commande -->
+
+<?php if ($statusCode === 'en_attente'): ?>
+
+    <section class="card detail-card shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h5 fw-bold">
+                Modifier cette commande
+            </h2>
+
+            <p class="text-muted">
+                Vous pouvez modifier les informations de votre
+                commande tant qu'elle est en attente.
+            </p>
+
+            <a
+                href="/commandes/<?= $orderId ?>/modifier"
+                class="btn btn-outline-primary"
+            >
+                Modifier ma commande
+            </a>
+
+        </div>
+
+    </section>
+
+<?php endif; ?>
 
             <!-- Annulation -->
 
