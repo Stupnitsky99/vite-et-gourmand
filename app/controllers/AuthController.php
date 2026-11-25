@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../models/User.php';
+require_once __DIR__ . '/../services/MailService.php';
 
 class AuthController
 {
@@ -54,7 +55,17 @@ class AuthController
             return;
         }
 
-        $this->userModel->create($data);
+        if (!$this->userModel->create($data)) {
+    http_response_code(500);
+    echo 'Impossible de créer le compte.';
+    return;
+}
+
+// Envoyer le mail de bienvenue après inscription.
+MailService::welcome(
+    $data['email'],
+    $data['prenom']
+);
 
         http_response_code(201);
         echo 'Inscription réussie.';

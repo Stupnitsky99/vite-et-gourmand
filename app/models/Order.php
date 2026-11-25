@@ -16,6 +16,27 @@ class Order
         $this->deliveryService = new DeliveryService();
     }
 
+    // Récupérer l'adresse email du client d'une commande.
+    public function findCustomerEmail(int $orderId): ?string
+    {
+        $stmt = $this->pdo->prepare("
+            SELECT u.email
+            FROM commandes c
+            INNER JOIN utilisateurs u
+                ON u.id = c.utilisateur_id
+            WHERE c.id = :order_id
+            LIMIT 1
+        ");
+
+        $stmt->execute([
+            'order_id' => $orderId
+        ]);
+
+        $email = $stmt->fetchColumn();
+
+        return is_string($email) ? $email : null;
+    }
+
     // Liste des commandes d'un client.
     public function findByUserId(int $userId): array
     {
@@ -488,8 +509,10 @@ class Order
     }
 
     // Annuler une commande encore en attente.
-    public function cancel(int $orderId, int $userId): bool
-    {
+    public function cancel(
+        int $orderId,
+        int $userId
+    ): bool {
         if ($orderId <= 0 || $userId <= 0) {
             throw new InvalidArgumentException(
                 'Commande invalide.'

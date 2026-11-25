@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../models/Admin.php';
+require_once __DIR__ . '/../services/MailService.php';
 
 class AdminController
 {
@@ -152,14 +153,16 @@ class AdminController
             $data['nom'] === '' ||
             mb_strlen($data['nom']) > 100
         ) {
-            $errors[] = 'Le nom est obligatoire (100 caractères maximum).';
+            $errors[] =
+                'Le nom est obligatoire (100 caractères maximum).';
         }
 
         if (
             $data['prenom'] === '' ||
             mb_strlen($data['prenom']) > 100
         ) {
-            $errors[] = 'Le prénom est obligatoire (100 caractères maximum).';
+            $errors[] =
+                'Le prénom est obligatoire (100 caractères maximum).';
         }
 
         if (
@@ -205,6 +208,12 @@ class AdminController
                 $employeeData['mot_de_passe'] = $password;
 
                 $this->adminModel->createEmployee($employeeData);
+
+                // Notifier le nouvel employé sans transmettre
+                // son mot de passe par email.
+                MailService::employeeAccount(
+                    $data['email']
+                );
 
                 $_SESSION['success'] =
                     'Compte employé créé avec succès.';

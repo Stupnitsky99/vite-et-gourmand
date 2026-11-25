@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../models/Order.php';
 require_once __DIR__ . '/../models/Menu.php';
+require_once __DIR__ . '/../services/MailService.php';
 
 class OrderController
 {
@@ -172,6 +173,23 @@ class OrderController
                 $villeLivraison,
                 $prixAccepteCentimes
             );
+
+            // Envoyer la confirmation après validation de la commande.
+                try {
+                    $email = $this->orderModel->findCustomerEmail($orderId);
+
+                    if ($email !== null) {
+                        MailService::orderConfirmation(
+                            $email,
+                            $orderId
+                        );
+                    }
+                } catch (Throwable $e) {
+                    error_log(
+                        'Erreur notification commande : '
+                        . $e->getMessage()
+                    );
+                }
 
             header(
                 'Location: /commandes/' . $orderId,
