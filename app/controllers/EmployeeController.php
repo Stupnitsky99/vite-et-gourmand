@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../models/Employee.php';
+require_once __DIR__ . '/../models/Order.php';
+require_once __DIR__ . '/../services/MailService.php';
 
 class EmployeeController
 {
@@ -12,6 +14,10 @@ class EmployeeController
     {
         $this->employeeModel = new Employee();
     }
+
+    // ==========================================
+    // SECURITE
+    // ==========================================
 
     // Sécuriser toutes les actions de l'espace employé.
     private function requireEmployee(): void
@@ -41,6 +47,10 @@ class EmployeeController
         }
     }
 
+    // ==========================================
+    // TABLEAU DE BORD
+    // ==========================================
+
     // Afficher le tableau de bord.
     public function index(): void
     {
@@ -67,6 +77,10 @@ class EmployeeController
 
         require __DIR__ . '/../views/employee/dashboard.php';
     }
+
+    // ==========================================
+    // CHANGEMENT DE STATUT
+    // ==========================================
 
     // Enregistrer un changement de statut.
     public function updateStatus(int $orderId): void
@@ -102,6 +116,31 @@ class EmployeeController
                 $status
             );
 
+            // Inviter le client à déposer un avis
+            // lorsque la commande est terminée.
+            if ($status === 'terminee') {
+                try {
+                    $orderModel = new Order();
+
+                    $email = $orderModel->findCustomerEmail(
+                        $orderId
+                    );
+
+                    if ($email !== null) {
+                        MailService::reviewInvitation(
+                            $email,
+                            $orderId
+                        );
+                    }
+
+                } catch (Throwable $e) {
+                    error_log(
+                        'Erreur notification avis : '
+                        . $e->getMessage()
+                    );
+                }
+            }
+
             header('Location: /employe', true, 303);
             exit;
 
@@ -120,74 +159,86 @@ class EmployeeController
             );
         }
     }
+
+    // ==========================================
+    // ANNULATION DE COMMANDE
+    // ==========================================
+
     // Annuler une commande.
-public function cancel(int $orderId): void
-{
-    $this->requireEmployee();
+    public function cancel(int $orderId): void
+    {
+        $this->requireEmployee();
 
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        http_response_code(405);
-        header('Allow: POST');
-        return;
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            header('Allow: POST');
+            return;
+        }
+
+        // Protection CSRF.
+        $token = $_POST['csrf_token'] ?? '';
+
+        if (
+            !is_string($token) ||
+            !hash_equals($_SESSION['csrf_token'], $token)
+        ) {
+            http_response_code(403);
+            exit('Jeton de sécurité invalide.');
+        }
+
+        $reason = $_POST['motif_annulation'] ?? '';
+        $contactMode = $_POST['mode_contact_annulation'] ?? '';
+
+        if (
+            !is_string($reason) ||
+            trim($reason) === '' ||
+            !is_string($contactMode) ||
+            !in_array(
+                $contactMode,
+                ['telephone', 'email'],
+                true
+            )
+        ) {
+            http_response_code(422);
+
+            exit(
+                'Le motif et le mode de contact sont obligatoires.'
+            );
+        }
+
+        try {
+            $this->employeeModel->cancelOrder(
+                $orderId,
+                $reason,
+                $contactMode
+            );
+
+            header('Location: /employe', true, 303);
+            exit;
+
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+
+            http_response_code(500);
+            echo 'Une erreur technique est survenue.';
+
+        } catch (InvalidArgumentException $e) {
+            http_response_code(422);
+
+            echo htmlspecialchars(
+                $e->getMessage(),
+                ENT_QUOTES,
+                'UTF-8'
+            );
+
+        } catch (RuntimeException $e) {
+            http_response_code(409);
+
+            echo htmlspecialchars(
+                $e->getMessage(),
+                ENT_QUOTES,
+                'UTF-8'
+            );
+        }
     }
-
-    // Protection CSRF.
-    $token = $_POST['csrf_token'] ?? '';
-
-    if (
-        !is_string($token) ||
-        !hash_equals($_SESSION['csrf_token'], $token)
-    ) {
-        http_response_code(403);
-        exit('Jeton de sécurité invalide.');
-    }
-
-    $reason = $_POST['motif_annulation'] ?? '';
-    $contactMode = $_POST['mode_contact_annulation'] ?? '';
-
-    if (
-        !is_string($reason) ||
-        trim($reason) === '' ||
-        !is_string($contactMode) ||
-        !in_array($contactMode, ['telephone', 'email'], true)
-    ) {
-        http_response_code(422);
-        exit('Le motif et le mode de contact sont obligatoires.');
-    }
-
-    try {
-        $this->employeeModel->cancelOrder(
-            $orderId,
-            $reason,
-            $contactMode
-        );
-
-        header('Location: /employe', true, 303);
-        exit;
-
-    } catch (PDOException $e) {
-        error_log($e->getMessage());
-
-        http_response_code(500);
-        echo 'Une erreur technique est survenue.';
-
-    } catch (InvalidArgumentException $e) {
-        http_response_code(422);
-
-        echo htmlspecialchars(
-            $e->getMessage(),
-            ENT_QUOTES,
-            'UTF-8'
-        );
-
-    } catch (RuntimeException $e) {
-        http_response_code(409);
-
-        echo htmlspecialchars(
-            $e->getMessage(),
-            ENT_QUOTES,
-            'UTF-8'
-        );
-    }
-}
 }
