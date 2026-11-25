@@ -61,13 +61,14 @@ class AuthController
     }
 
     // Déterminer la destination selon le rôle
-    private function getDestination(string $role): string
-    {
-        return match ($role) {
-            'employe' => '/employe',
-            default => '/menus'
-        };
-    }
+   private function getDestination(string $role): string
+{
+    return match ($role) {
+        'administrateur' => '/admin',
+        'employe' => '/employe',
+        default => '/menus'
+    };
+}
 
     // Afficher le formulaire de connexion
     public function showLogin(): void
