@@ -7,6 +7,7 @@ declare(strict_types=1);
 // =====================================
 
 require_once __DIR__ . '/../app/controllers/AuthController.php';
+require_once __DIR__ . '/../app/controllers/PasswordResetController.php';
 require_once __DIR__ . '/../app/controllers/HomeController.php';
 require_once __DIR__ . '/../app/controllers/MenuController.php';
 require_once __DIR__ . '/../app/controllers/OrderController.php';
@@ -29,6 +30,54 @@ $uri = parse_url(
 );
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+// =====================================
+// REINITIALISATION DU MOT DE PASSE
+// =====================================
+
+if ($uri === '/mot-de-passe-oublie') {
+
+    $controller = new PasswordResetController();
+
+    if ($method === 'GET') {
+
+        $controller->forgot();
+
+    } elseif ($method === 'POST') {
+
+        $controller->send();
+
+    } else {
+
+        http_response_code(405);
+        header('Allow: GET, POST');
+
+    }
+
+    exit;
+}
+
+if ($uri === '/reinitialiser-mot-de-passe') {
+
+    $controller = new PasswordResetController();
+
+    if ($method === 'GET') {
+
+        $controller->showReset();
+
+    } elseif ($method === 'POST') {
+
+        $controller->reset();
+
+    } else {
+
+        http_response_code(405);
+        header('Allow: GET, POST');
+
+    }
+
+    exit;
+}
 
 // =====================================
 // PAGE DE CONNEXION
