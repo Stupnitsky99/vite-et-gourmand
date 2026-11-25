@@ -177,9 +177,12 @@ $cards = [
                 et du chiffre d'affaires.
             </p>
 
-            <div class="alert alert-secondary mb-0">
-                Module statistique en cours de développement.
-            </div>
+            <a href="/admin/statistiques"
+                class="btn btn-success">
+
+                    Consulter les statistiques
+
+                </a>
 
         </div>
 
