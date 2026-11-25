@@ -16,6 +16,7 @@ require_once __DIR__ . '/../app/controllers/CatalogController.php';
 require_once __DIR__ . '/../app/controllers/ManagementController.php';
 require_once __DIR__ . '/../app/controllers/MenuImageController.php';
 require_once __DIR__ . '/../app/controllers/ReviewController.php';
+require_once __DIR__ . '/../app/controllers/AdminController.php';
 
 // =====================================
 // RECUPERATION DE LA REQUETE
@@ -501,6 +502,95 @@ if (preg_match(
         header('Allow: GET, POST');
 
     }
+
+    exit;
+}
+
+// =====================================
+// ESPACE ADMINISTRATEUR
+// =====================================
+
+if ($uri === '/admin') {
+
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        exit;
+    }
+
+    $controller = new AdminController();
+    $controller->index();
+
+    exit;
+}
+
+// =====================================
+// LISTE DES EMPLOYES
+// =====================================
+
+if ($uri === '/admin/employes') {
+
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        exit;
+    }
+
+    $controller = new AdminController();
+    $controller->employees();
+
+    exit;
+}
+
+// =====================================
+// CREATION D'UN EMPLOYE
+// =====================================
+
+if ($uri === '/admin/employes/creer') {
+
+    $controller = new AdminController();
+
+    if ($method === 'GET') {
+
+        $controller->createEmployee();
+
+    } elseif ($method === 'POST') {
+
+        $controller->storeEmployee();
+
+    } else {
+
+        http_response_code(405);
+        header('Allow: GET, POST');
+
+    }
+
+    exit;
+}
+
+// =====================================
+// ACTIVATION / DESACTIVATION EMPLOYE
+// =====================================
+
+if (preg_match(
+    '#^/admin/employes/([1-9][0-9]*)/statut$#',
+    $uri,
+    $matches
+)) {
+
+    if ($method !== 'POST') {
+
+        http_response_code(405);
+        header('Allow: POST');
+
+        exit;
+    }
+
+    $controller = new AdminController();
+
+    $controller->updateEmployeeStatus(
+        (int) $matches[1]
+    );
 
     exit;
 }
