@@ -15,6 +15,7 @@ require_once __DIR__ . '/../app/controllers/EmployeeController.php';
 require_once __DIR__ . '/../app/controllers/CatalogController.php';
 require_once __DIR__ . '/../app/controllers/ManagementController.php';
 require_once __DIR__ . '/../app/controllers/MenuImageController.php';
+require_once __DIR__ . '/../app/controllers/ReviewController.php';
 
 // =====================================
 // RECUPERATION DE LA REQUETE
@@ -469,6 +470,37 @@ if (preg_match(
         (int) $matches[1],
         (int) $matches[2]
     );
+
+    exit;
+}
+
+// =====================================
+// AVIS CLIENTS
+// =====================================
+
+if (preg_match(
+    '#^/commandes/([1-9][0-9]*)/avis$#',
+    $uri,
+    $matches
+)) {
+    $controller = new ReviewController();
+
+    $orderId = (int) $matches[1];
+
+    if ($method === 'GET') {
+
+        $controller->create($orderId);
+
+    } elseif ($method === 'POST') {
+
+        $controller->store($orderId);
+
+    } else {
+
+        http_response_code(405);
+        header('Allow: GET, POST');
+
+    }
 
     exit;
 }
