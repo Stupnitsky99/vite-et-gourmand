@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../app/controllers/AuthController.php';
 require_once __DIR__ . '/../app/controllers/PasswordResetController.php';
+require_once __DIR__ . '/../app/controllers/ContactController.php';
 require_once __DIR__ . '/../app/controllers/HomeController.php';
 require_once __DIR__ . '/../app/controllers/MenuController.php';
 require_once __DIR__ . '/../app/controllers/OrderController.php';
@@ -30,6 +31,32 @@ $uri = parse_url(
 );
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+// =====================================
+// FORMULAIRE DE CONTACT
+// =====================================
+
+if ($uri === '/contact') {
+
+    $controller = new ContactController();
+
+    if ($method === 'GET') {
+
+        $controller->index();
+
+    } elseif ($method === 'POST') {
+
+        $controller->send();
+
+    } else {
+
+        http_response_code(405);
+        header('Allow: GET, POST');
+
+    }
+
+    exit;
+}
 
 // =====================================
 // REINITIALISATION DU MOT DE PASSE
