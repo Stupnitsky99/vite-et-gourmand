@@ -44,6 +44,10 @@ function escapeHome(mixed $value): string
                    class="btn btn-outline-dark btn-lg">
                     Mon espace
                 </a>
+                <a href="/contact"
+                class="btn btn-outline-success btn-lg">
+                    Contactez-nous
+                </a>
 
             </div>
 

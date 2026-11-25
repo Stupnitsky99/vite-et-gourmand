@@ -196,4 +196,31 @@ class MailService
             . "L'équipe Vite & Gourmand"
         );
     }
+
+        // Envoi d'une demande de contact.
+    public static function contact(
+        string $email,
+        string $title,
+        string $description
+    ): bool {
+
+        $config = parse_ini_file(
+            dirname(__DIR__, 2) . '/.env',
+            false,
+            INI_SCANNER_RAW
+        ) ?: [];
+
+        $recipient = getenv('CONTACT_EMAIL')
+            ?: ($config['CONTACT_EMAIL']
+                ?? 'contact@vite-et-gourmand.example');
+
+        return self::send(
+            $recipient,
+            'Nouvelle demande de contact : ' . $title,
+            "Nouvelle demande depuis le site Vite & Gourmand.\n\n"
+            . "Email du visiteur : {$email}\n\n"
+            . "Titre : {$title}\n\n"
+            . "Description :\n{$description}\n"
+        );
+    }
 }
