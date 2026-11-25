@@ -11,6 +11,11 @@ require_once __DIR__ . '/../app/controllers/HomeController.php';
 require_once __DIR__ . '/../app/controllers/MenuController.php';
 require_once __DIR__ . '/../app/controllers/OrderController.php';
 require_once __DIR__ . '/../app/controllers/DeliveryController.php';
+require_once __DIR__ . '/../app/controllers/EmployeeController.php';
+require_once __DIR__ . '/../app/controllers/CatalogController.php';
+require_once __DIR__ . '/../app/controllers/ManagementController.php';
+require_once __DIR__ . '/../app/controllers/MenuImageController.php';
+require_once __DIR__ . '/../app/controllers/ReviewController.php';
 
 // =====================================
 // RECUPERATION DE LA REQUETE
@@ -225,6 +230,281 @@ if (preg_match(
     $controller->show((int) $matches[1]);
     exit;
 }
+
+// =====================================
+// ESPACE EMPLOYE
+// =====================================
+
+if ($uri === '/employe') {
+
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        exit;
+    }
+
+    $controller = new EmployeeController();
+    $controller->index();
+    exit;
+}
+
+if (preg_match(
+    '#^/employe/commandes/([1-9][0-9]*)/statut$#',
+    $uri,
+    $matches
+)) {
+    if ($method !== 'POST') {
+        http_response_code(405);
+        header('Allow: POST');
+        exit;
+    }
+
+    $controller = new EmployeeController();
+    $controller->updateStatus((int) $matches[1]);
+    exit;
+}
+
+if (preg_match(
+    '#^/employe/commandes/([1-9][0-9]*)/annuler$#',
+    $uri,
+    $matches
+)) {
+    if ($method !== 'POST') {
+        http_response_code(405);
+        header('Allow: POST');
+        exit;
+    }
+
+    $controller = new EmployeeController();
+    $controller->cancel((int) $matches[1]);
+    exit;
+}
+
+
+// =====================================
+// GESTION DU CATALOGUE EMPLOYE
+// =====================================
+
+if (preg_match(
+    '#^/employe/(menus|plats)(?:/(creer|([1-9][0-9]*)/(modifier|supprimer)))?$#',
+    $uri,
+    $matches
+)) {
+    $controller = new CatalogController();
+
+    $resource = $matches[1];
+    $action = $matches[2] ?? '';
+    $id = isset($matches[3]) && $matches[3] !== ''
+        ? (int) $matches[3]
+        : null;
+
+    $operation = $matches[4] ?? '';
+
+    // Liste des menus ou des plats.
+
+    if ($action === '') {
+        if ($method !== 'GET') {
+            http_response_code(405);
+            header('Allow: GET');
+            exit;
+        }
+
+        if ($resource === 'menus') {
+            $controller->menus();
+        } else {
+            $controller->plats();
+        }
+
+        exit;
+    }
+
+    // Création ou modification.
+
+    if ($action === 'creer' || $operation === 'modifier') {
+        if ($method === 'GET') {
+            if ($resource === 'menus') {
+                $controller->menuForm($id);
+            } else {
+                $controller->platForm($id);
+            }
+
+        } elseif ($method === 'POST') {
+            if ($resource === 'menus') {
+                $controller->saveMenu($id);
+            } else {
+                $controller->savePlat($id);
+            }
+
+        } else {
+            http_response_code(405);
+            header('Allow: GET, POST');
+        }
+
+        exit;
+    }
+
+    // Suppression.
+
+    if ($operation === 'supprimer') {
+        if ($method !== 'POST') {
+            http_response_code(405);
+            header('Allow: POST');
+            exit;
+        }
+
+        if ($resource === 'menus') {
+            $controller->deleteMenu($id);
+        } else {
+            $controller->deletePlat($id);
+        }
+
+        exit;
+    }
+}
+
+
+// =====================================
+// GESTION DES HORAIRES
+// =====================================
+
+if ($uri === '/employe/horaires') {
+
+    $controller = new ManagementController();
+
+    if ($method === 'GET') {
+        $controller->horaires();
+
+    } elseif ($method === 'POST') {
+        $controller->saveHoraires();
+
+    } else {
+        http_response_code(405);
+        header('Allow: GET, POST');
+    }
+
+    exit;
+}
+
+// =====================================
+// GESTION DES AVIS
+// =====================================
+
+if ($uri === '/employe/avis') {
+
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        exit;
+    }
+
+    $controller = new ManagementController();
+    $controller->avis();
+    exit;
+}
+
+if (preg_match(
+    '#^/employe/avis/([1-9][0-9]*)/moderation$#',
+    $uri,
+    $matches
+)) {
+    if ($method !== 'POST') {
+        http_response_code(405);
+        header('Allow: POST');
+        exit;
+    }
+
+    $controller = new ManagementController();
+    $controller->moderateAvis((int) $matches[1]);
+    exit;
+}
+
+
+// =====================================
+// GESTION DES IMAGES DES MENUS
+// =====================================
+
+if (preg_match(
+    '#^/employe/menus/([1-9][0-9]*)/images$#',
+    $uri,
+    $matches
+)) {
+    $controller = new MenuImageController();
+
+    $menuId = (int) $matches[1];
+
+    if ($method === 'GET') {
+
+        $controller->index($menuId);
+
+    } elseif ($method === 'POST') {
+
+        $controller->upload($menuId);
+
+    } else {
+
+        http_response_code(405);
+
+        header('Allow: GET, POST');
+    }
+
+    exit;
+}
+
+if (preg_match(
+    '#^/employe/menus/([1-9][0-9]*)/images/([1-9][0-9]*)/supprimer$#',
+    $uri,
+    $matches
+)) {
+    if ($method !== 'POST') {
+
+        http_response_code(405);
+
+        header('Allow: POST');
+
+        exit;
+    }
+
+    $controller = new MenuImageController();
+
+    $controller->delete(
+        (int) $matches[1],
+        (int) $matches[2]
+    );
+
+    exit;
+}
+
+// =====================================
+// AVIS CLIENTS
+// =====================================
+
+if (preg_match(
+    '#^/commandes/([1-9][0-9]*)/avis$#',
+    $uri,
+    $matches
+)) {
+    $controller = new ReviewController();
+
+    $orderId = (int) $matches[1];
+
+    if ($method === 'GET') {
+
+        $controller->create($orderId);
+
+    } elseif ($method === 'POST') {
+
+        $controller->store($orderId);
+
+    } else {
+
+        http_response_code(405);
+        header('Allow: GET, POST');
+
+    }
+
+    exit;
+}
+
 
 // =====================================
 // ROUTES PRINCIPALES

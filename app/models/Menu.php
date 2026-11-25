@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/Database.php';
@@ -13,17 +14,35 @@ class Menu
     }
 
     // Recuperer tous les menus disponibles
+
     public function findAll(): array
     {
         $sql = "
             SELECT
                 m.*,
                 t.libelle AS theme,
-                r.libelle AS regime
+                r.libelle AS regime,
+                mi.chemin AS image_principale,
+                mi.texte_alternatif AS image_alt
             FROM menus m
-            LEFT JOIN themes t ON m.theme_id = t.id
-            LEFT JOIN regimes r ON m.regime_id = r.id
+
+            LEFT JOIN themes t
+                ON m.theme_id = t.id
+
+            LEFT JOIN regimes r
+                ON m.regime_id = r.id
+
+            LEFT JOIN menu_images mi
+                ON mi.id = (
+                    SELECT i.id
+                    FROM menu_images i
+                    WHERE i.menu_id = m.id
+                    ORDER BY i.ordre_affichage ASC, i.id ASC
+                    LIMIT 1
+                )
+
             WHERE m.stock_disponible > 0
+
             ORDER BY m.id DESC
         ";
 
@@ -33,6 +52,7 @@ class Menu
     }
 
     // Recuperer un menu par son identifiant
+
     public function findById(int $id): ?array
     {
         $sql = "
@@ -48,14 +68,48 @@ class Menu
         ";
 
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute(['id' => $id]);
+
+        $stmt->execute([
+            'id' => $id
+        ]);
 
         $menu = $stmt->fetch();
 
-        return $menu ?: null;
+        if (!$menu) {
+            return null;
+        }
+
+        $menu['images'] = $this->findImagesByMenuId($id);
+
+        return $menu;
+    }
+
+    // Recuperer les images d'un menu
+
+    public function findImagesByMenuId(int $menuId): array
+    {
+        $sql = "
+            SELECT
+                id,
+                chemin,
+                texte_alternatif,
+                ordre_affichage
+            FROM menu_images
+            WHERE menu_id = :menu_id
+            ORDER BY ordre_affichage ASC, id ASC
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        $stmt->execute([
+            'menu_id' => $menuId
+        ]);
+
+        return $stmt->fetchAll();
     }
 
     // Recuperer les plats et leurs allergenes
+
     public function findPlatsByMenuId(int $menuId): array
     {
         $sql = "

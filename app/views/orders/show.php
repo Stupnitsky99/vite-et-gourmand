@@ -405,6 +405,36 @@ $csrfToken = $_SESSION['csrf_token'];
 
             <?php endif; ?>
 
+            <!-- Avis client -->
+
+<?php if ($statusCode === 'terminee'): ?>
+
+    <section class="card detail-card shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h5 fw-bold">
+                Votre avis nous intéresse
+            </h2>
+
+            <p class="text-muted">
+                Votre commande est terminée.
+                Partagez votre expérience avec notre équipe.
+            </p>
+
+            <a href="/commandes/<?= $orderId ?>/avis"
+               class="btn btn-outline-success">
+
+                Donner ou consulter mon avis
+
+            </a>
+
+        </div>
+
+    </section>
+
+<?php endif; ?>
+
             <!-- Navigation -->
 
             <div class="d-flex flex-wrap gap-3">
