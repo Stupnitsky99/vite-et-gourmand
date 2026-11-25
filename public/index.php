@@ -17,6 +17,7 @@ require_once __DIR__ . '/../app/controllers/ManagementController.php';
 require_once __DIR__ . '/../app/controllers/MenuImageController.php';
 require_once __DIR__ . '/../app/controllers/ReviewController.php';
 require_once __DIR__ . '/../app/controllers/AdminController.php';
+require_once __DIR__ . '/../app/controllers/StatisticsController.php';
 
 // =====================================
 // RECUPERATION DE LA REQUETE
@@ -591,6 +592,24 @@ if (preg_match(
     $controller->updateEmployeeStatus(
         (int) $matches[1]
     );
+
+    exit;
+}
+
+// =====================================
+// STATISTIQUES MONGODB
+// =====================================
+
+if ($uri === '/admin/statistiques') {
+
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        exit;
+    }
+
+    $controller = new StatisticsController();
+    $controller->index();
 
     exit;
 }
