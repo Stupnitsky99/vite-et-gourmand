@@ -13,220 +13,307 @@ $escape = static fn ($value): string =>
 
 ?>
 
-<main class="container py-5">
+<main>
 
-    <h1 class="text-center mb-4">
-        Nos menus
-    </h1>
+    <!-- EN-TETE DU CATALOGUE -->
 
-    <p class="text-center text-muted mb-5">
-        Découvrez nos menus pour vos événements et repas.
-    </p>
+    <section class="catalog-banner text-center">
 
-    <section id="menu-filters" class="card shadow-sm mb-4">
+        <div class="container">
 
-    <div class="card-body">
+            <p class="hero-label">
+                Notre carte
+            </p>
 
-        <h2 class="h5 mb-3">Filtrer les menus</h2>
+            <h1>Nos menus</h1>
 
-        <div class="row g-3">
-
-            <div class="col-md-4">
-                <label for="prix-min" class="form-label">
-                    Prix minimum (€)
-                </label>
-                <input type="number" id="prix-min"
-                       class="form-control" min="0" step="0.01">
-            </div>
-
-            <div class="col-md-4">
-                <label for="prix-max" class="form-label">
-                    Prix maximum (€)
-                </label>
-                <input type="number" id="prix-max"
-                       class="form-control" min="0" step="0.01">
-            </div>
-
-            <div class="col-md-4">
-                <label for="personnes" class="form-label">
-                    Nombre de personnes
-                </label>
-                <input type="number" id="personnes"
-                       class="form-control" min="1" step="1">
-            </div>
-
-            <div class="col-md-6">
-                <label for="theme" class="form-label">
-                    Thème
-                </label>
-
-                <select id="theme" class="form-select">
-
-                    <option value="">Tous les thèmes</option>
-
-                    <?php foreach (array_unique(array_column($menus, 'theme')) as $theme): ?>
-
-                        <option value="<?= $escape($theme) ?>">
-                            <?= $escape($theme) ?>
-                        </option>
-
-                    <?php endforeach; ?>
-
-                </select>
-            </div>
-
-            <div class="col-md-6">
-                <label for="regime" class="form-label">
-                    Régime alimentaire
-                </label>
-
-                <select id="regime" class="form-select">
-
-                    <option value="">Tous les régimes</option>
-
-                    <?php foreach (array_unique(array_column($menus, 'regime')) as $regime): ?>
-
-                        <option value="<?= $escape($regime) ?>">
-                            <?= $escape($regime) ?>
-                        </option>
-
-                    <?php endforeach; ?>
-
-                </select>
-            </div>
+            <p class="lead mb-0">
+                Des saveurs pour chaque occasion,
+                des menus pour toutes vos envies.
+            </p>
 
         </div>
 
-        <button type="button"
-                id="reset-filters"
-                class="btn btn-outline-secondary mt-3">
-            Réinitialiser les filtres
-        </button>
+    </section>
 
-    </div>
+    <div class="container py-5">
 
-</section>
+        <!-- FILTRES -->
 
-<p id="menu-count" role="status" aria-live="polite">
-    <?= count($menus) ?> menu(s) disponible(s)
-</p>
+        <section id="menu-filters" class="card mb-4">
 
-<div id="no-menu-result"
-     class="alert alert-info d-none">
-    Aucun menu ne correspond à vos critères.
-</div>
+            <div class="card-body">
 
-<?php if (empty($menus)): ?>
+                <h2 class="h4 mb-2">
+                    Trouvez votre menu idéal
+                </h2>
 
-        <div class="alert alert-info text-center">
-            Aucun menu disponible pour le moment.
-        </div>
+                <p class="text-muted mb-4">
+                    Affinez votre recherche selon vos besoins.
+                </p>
 
-    <?php else: ?>
+                <div class="row g-3">
 
-        <div class="row g-4">
+                    <div class="col-md-4">
 
-            <?php foreach ($menus as $menu): ?>
+                        <label for="prix-min" class="form-label">
+                            Prix minimum (€)
+                        </label>
 
-                <div class="col-md-6 col-lg-4 menu-item"
-     data-prix="<?= $escape($menu['prix']) ?>"
-     data-theme="<?= $escape($menu['theme']) ?>"
-     data-regime="<?= $escape($menu['regime']) ?>"
-     data-personnes="<?= (int) $menu['nombre_personnes_min'] ?>">
+                        <input type="number"
+                               id="prix-min"
+                               class="form-control"
+                               min="0"
+                               step="0.01"
+                               placeholder="0">
 
-                    <article class="card h-100 shadow-sm">
+                    </div>
 
-                        <?php if (!empty($menu['image_principale'])): ?>
+                    <div class="col-md-4">
 
-                            <img
-                                src="<?= $escape($menu['image_principale']) ?>"
-                                alt="<?= $escape($menu['image_alt']) ?>"
-                                class="card-img-top"
-                                style="height: 230px; object-fit: cover;"
-                                loading="lazy"
-                            >
+                        <label for="prix-max" class="form-label">
+                            Prix maximum (€)
+                        </label>
 
-                        <?php else: ?>
+                        <input type="number"
+                               id="prix-max"
+                               class="form-control"
+                               min="0"
+                               step="0.01"
+                               placeholder="Sans limite">
 
-                            <div
-                                class="bg-light d-flex align-items-center
-                                       justify-content-center text-muted"
-                                style="height: 230px;"
-                            >
-                                Image à venir
-                            </div>
+                    </div>
 
-                        <?php endif; ?>
+                    <div class="col-md-4">
 
-                        <div class="card-body">
+                        <label for="personnes" class="form-label">
+                            Nombre de personnes
+                        </label>
 
-                            <h2 class="card-title h5">
-                                <?= $escape($menu['titre']) ?>
-                            </h2>
+                        <input type="number"
+                               id="personnes"
+                               class="form-control"
+                               min="1"
+                               step="1"
+                               placeholder="Ex. : 10">
 
-                            <p class="card-text">
+                    </div>
 
-                                <?= nl2br($escape(
-                                    $menu['description'] ?? ''
-                                )) ?>
+                    <div class="col-md-6">
 
-                            </p>
+                        <label for="theme" class="form-label">
+                            Thème
+                        </label>
 
-                            <p>
-                                <strong>Thème :</strong>
-                                <?= $escape(
-                                    $menu['theme'] ?? 'Non précisé'
-                                ) ?>
-                            </p>
+                        <select id="theme" class="form-select">
 
-                            <p>
-                                <strong>Régime :</strong>
-                                <?= $escape(
-                                    $menu['regime'] ?? 'Non précisé'
-                                ) ?>
-                            </p>
+                            <option value="">
+                                Tous les thèmes
+                            </option>
 
-                            <p>
-                                <strong>À partir de :</strong>
+                            <?php foreach (array_unique(array_column($menus, 'theme')) as $theme): ?>
 
-                                <?= (int) $menu['nombre_personnes_min'] ?>
+                                <option value="<?= $escape($theme) ?>">
 
-                                personnes
-                            </p>
+                                    <?= $escape($theme) ?>
 
-                            <p class="fw-bold fs-5">
+                                </option>
 
-                                <?= number_format(
-                                    (float) $menu['prix'],
-                                    2,
-                                    ',',
-                                    ' '
-                                ) ?> €
+                            <?php endforeach; ?>
 
-                            </p>
+                        </select>
 
-                        </div>
+                    </div>
 
-                        <div class="card-footer bg-white border-0 pb-3">
+                    <div class="col-md-6">
 
-                            <a
-                                href="/menus/<?= (int) $menu['id'] ?>"
-                                class="btn btn-primary w-100"
-                            >
-                                Voir le menu
-                            </a>
+                        <label for="regime" class="form-label">
+                            Régime alimentaire
+                        </label>
 
-                        </div>
+                        <select id="regime" class="form-select">
 
-                    </article>
+                            <option value="">
+                                Tous les régimes
+                            </option>
+
+                            <?php foreach (array_unique(array_column($menus, 'regime')) as $regime): ?>
+
+                                <option value="<?= $escape($regime) ?>">
+
+                                    <?= $escape($regime) ?>
+
+                                </option>
+
+                            <?php endforeach; ?>
+
+                        </select>
+
+                    </div>
 
                 </div>
 
-            <?php endforeach; ?>
+                <button type="button"
+                        id="reset-filters"
+                        class="btn btn-outline-secondary mt-4">
+
+                    Réinitialiser les filtres
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- RESULTATS -->
+
+        <p id="menu-count"
+           class="mb-4"
+           role="status"
+           aria-live="polite">
+
+            <?= count($menus) ?> menu(s) disponible(s)
+
+        </p>
+
+        <div id="no-menu-result"
+             class="alert alert-info d-none">
+
+            Aucun menu ne correspond à vos critères.
 
         </div>
 
-    <?php endif; ?>
+        <?php if (empty($menus)): ?>
+
+            <div class="alert alert-info text-center">
+
+                Aucun menu disponible pour le moment.
+
+            </div>
+
+        <?php else: ?>
+
+            <div class="row g-4">
+
+                <?php foreach ($menus as $menu): ?>
+
+                    <div class="col-md-6 col-lg-4 menu-item"
+                         data-prix="<?= $escape($menu['prix']) ?>"
+                         data-theme="<?= $escape($menu['theme']) ?>"
+                         data-regime="<?= $escape($menu['regime']) ?>"
+                         data-personnes="<?= (int) $menu['nombre_personnes_min'] ?>">
+
+                        <article class="card h-100">
+
+                            <?php if (!empty($menu['image_principale'])): ?>
+
+                                <img src="<?= $escape($menu['image_principale']) ?>"
+                                     alt="<?= $escape($menu['image_alt']) ?>"
+                                     class="card-img-top"
+                                     loading="lazy">
+
+                            <?php else: ?>
+
+                                <div class="menu-placeholder">
+
+                                    <span class="menu-placeholder-brand">
+                                        Vite &amp; Gourmand
+                                    </span>
+
+                                    <span>
+                                        Image à venir
+                                    </span>
+
+                                </div>
+
+                            <?php endif; ?>
+
+                            <div class="card-body">
+
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+
+                                    <span class="menu-tag">
+
+                                        <?= $escape(
+                                            $menu['theme'] ?? 'Non précisé'
+                                        ) ?>
+
+                                    </span>
+
+                                    <span class="menu-tag">
+
+                                        <?= $escape(
+                                            $menu['regime'] ?? 'Non précisé'
+                                        ) ?>
+
+                                    </span>
+
+                                </div>
+
+                                <h2 class="card-title h4 mb-3">
+
+                                    <?= $escape($menu['titre']) ?>
+
+                                </h2>
+
+                                <p class="card-text text-muted">
+
+                                    <?= nl2br($escape(
+                                        $menu['description'] ?? ''
+                                    )) ?>
+
+                                </p>
+
+                                <p class="small">
+
+                                    <strong>Nombre minimum :</strong>
+
+                                    <?= (int) $menu['nombre_personnes_min'] ?>
+
+                                    personnes
+
+                                </p>
+
+                            </div>
+
+                            <div class="card-footer bg-white border-0 px-4 pb-4">
+
+                                <p class="small text-muted mb-0">
+                                    Prix du menu
+                                </p>
+
+                                <p class="menu-price mb-3">
+
+                                    <?= number_format(
+                                        (float) $menu['prix'],
+                                        2,
+                                        ',',
+                                        ' '
+                                    ) ?> €
+
+                                </p>
+
+                                <a href="/menus/<?= (int) $menu['id'] ?>"
+                                   class="btn btn-primary w-100"
+                                   aria-label="Voir le menu <?= $escape($menu['titre']) ?>">
+
+                                    Découvrir ce menu
+
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        <?php endif; ?>
+
+    </div>
 
 </main>
 
