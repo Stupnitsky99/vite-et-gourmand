@@ -16,7 +16,7 @@ $labels = [
     'acceptee' => 'Acceptée',
     'en_preparation' => 'En préparation',
     'en_livraison' => 'En livraison',
-    'livree' => 'Livrée',
+    'livree' => 'Livrée', 'attente_retour_materiel' => 'En attente du retour de matériel',
     'terminee' => 'Terminée',
     'annulee' => 'Annulée',
     'refusee' => 'Refusée'

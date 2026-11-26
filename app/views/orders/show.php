@@ -47,7 +47,7 @@ function getOrderDetailStatus(string $status): array
         'acceptee' => ['Acceptée', 'info'],
         'en_preparation' => ['En préparation', 'primary'],
         'en_livraison' => ['En livraison', 'primary'],
-        'livree' => ['Livrée', 'success'],
+        'livree' => ['Livrée', 'success'], 'attente_retour_materiel' => ['En attente du retour de matériel', 'warning'],
         'terminee' => ['Terminée', 'success'],
         'annulee' => ['Annulée', 'danger'],
         'refusee' => ['Refusée', 'danger']
