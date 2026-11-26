@@ -249,15 +249,39 @@ class OrderController
         require __DIR__ . '/../views/orders/show.php';
     }
 
-    // Afficher le formulaire de modification.
-    public function edit(int $orderId): void
+    // Verifier les droits de gestion interne.
+    private function requireStaff(): void
     {
         $userId = $this->requireAuth();
 
-        $order = $this->orderModel->findById(
-            $orderId,
-            $userId
-        );
+        require_once __DIR__ . '/../models/Employee.php';
+
+        $employee = new Employee();
+
+        if (
+            !in_array(
+                $_SESSION['user_role'] ?? '',
+                ['employe', 'administrateur'],
+                true
+            ) ||
+            !$employee->isEmployee($userId)
+        ) {
+            http_response_code(403);
+            exit('Acces interdit.');
+        }
+    }
+
+    // Afficher le formulaire de modification.
+    public function edit(int $orderId, bool $staff = false): void
+    {
+        $userId = $this->requireAuth();
+
+        if ($staff) {
+            $this->requireStaff();
+            $order = $this->orderModel->findForStaff($orderId);
+        } else {
+            $order = $this->orderModel->findById($orderId, $userId);
+        }
 
         if (!$order) {
             http_response_code(404);
@@ -265,7 +289,11 @@ class OrderController
             return;
         }
 
-        if ($order['statut'] !== 'en_attente') {
+        $allowedStatuses = $staff
+            ? Order::STAFF_EDITABLE_STATUSES
+            : ['en_attente'];
+
+        if (!in_array($order['statut'], $allowedStatuses, true)) {
             http_response_code(409);
             echo 'Cette commande ne peut plus être modifiée.';
             return;
@@ -277,7 +305,7 @@ class OrderController
     }
 
     // Enregistrer la modification d'une commande.
-    public function update(int $orderId): void
+    public function update(int $orderId, bool $staff = false): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405);
@@ -359,6 +387,29 @@ class OrderController
             return;
         }
 
+        if ($staff) {
+            $this->requireStaff();
+
+            $contact = $_POST['mode_contact'] ?? '';
+
+            if (
+                !in_array($contact, ['telephone', 'email'], true) ||
+                ($_POST['contact_confirme'] ?? '') !== '1'
+            ) {
+                http_response_code(422);
+                exit('Vous devez avoir contacte le client.');
+            }
+
+            $order = $this->orderModel->findForStaff($orderId);
+
+            if (!$order) {
+                http_response_code(404);
+                exit('Commande introuvable.');
+            }
+
+            $userId = (int) $order['utilisateur_id'];
+        }
+
         try {
             $this->orderModel->update(
                 $orderId,
@@ -368,11 +419,12 @@ class OrderController
                 $heureLivraison,
                 $adresseLivraison,
                 $villeLivraison,
-                $prixAccepteCentimes
+                $prixAccepteCentimes,
+                $staff
             );
 
             header(
-                'Location: /commandes/' . $orderId,
+                'Location: ' . ($staff ? '/employe' : '/commandes/' . $orderId),
                 true,
                 303
             );

@@ -115,7 +115,53 @@ class DeliveryController
                 ]);
             }
 
-            if ((int) $menu['stock_disponible'] <= 0) {
+            $existingOrder = false;
+
+            if (isset($_POST['order_id'])) {
+                require_once __DIR__ . '/../models/Order.php';
+                require_once __DIR__ . '/../models/Employee.php';
+
+                $orderId = filter_var(
+                    $_POST['order_id'],
+                    FILTER_VALIDATE_INT,
+                    ['options' => ['min_range' => 1]]
+                );
+
+                if (!$orderId) {
+                    $this->respond(422, ['error' => 'Commande invalide.']);
+                }
+
+                $orderModel = new Order();
+                $employee = new Employee();
+
+                $staff = in_array(
+                    $_SESSION['user_role'] ?? '',
+                    ['employe', 'administrateur'],
+                    true
+                ) && $employee->isEmployee($_SESSION['user_id']);
+
+                $order = $staff
+                    ? $orderModel->findForStaff($orderId)
+                    : $orderModel->findById($orderId, $_SESSION['user_id']);
+
+                $allowed = $staff
+                    ? Order::STAFF_EDITABLE_STATUSES
+                    : ['en_attente'];
+
+                if (
+                    !$order ||
+                    (int) $order['menu_id'] !== $menuId ||
+                    !in_array($order['statut'], $allowed, true)
+                ) {
+                    $this->respond(403, [
+                        'error' => 'Modification non autorisee.'
+                    ]);
+                }
+
+                $existingOrder = true;
+            }
+
+            if (!$existingOrder && (int) $menu['stock_disponible'] <= 0) {
                 $this->respond(409, [
                     'error' => 'Ce menu est indisponible.'
                 ]);

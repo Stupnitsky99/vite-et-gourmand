@@ -30,7 +30,7 @@ class CatalogController
         }
 
         if (
-            ($_SESSION['user_role'] ?? '') !== 'employe' ||
+            !in_array($_SESSION['user_role'] ?? '', ['employe', 'administrateur'], true) ||
             !$this->employee->isEmployee(
                 (int) $_SESSION['user_id']
             )

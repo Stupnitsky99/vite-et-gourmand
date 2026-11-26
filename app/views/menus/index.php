@@ -23,7 +23,100 @@ $escape = static fn ($value): string =>
         Découvrez nos menus pour vos événements et repas.
     </p>
 
-    <?php if (empty($menus)): ?>
+    <section id="menu-filters" class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <h2 class="h5 mb-3">Filtrer les menus</h2>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <label for="prix-min" class="form-label">
+                    Prix minimum (€)
+                </label>
+                <input type="number" id="prix-min"
+                       class="form-control" min="0" step="0.01">
+            </div>
+
+            <div class="col-md-4">
+                <label for="prix-max" class="form-label">
+                    Prix maximum (€)
+                </label>
+                <input type="number" id="prix-max"
+                       class="form-control" min="0" step="0.01">
+            </div>
+
+            <div class="col-md-4">
+                <label for="personnes" class="form-label">
+                    Nombre de personnes
+                </label>
+                <input type="number" id="personnes"
+                       class="form-control" min="1" step="1">
+            </div>
+
+            <div class="col-md-6">
+                <label for="theme" class="form-label">
+                    Thème
+                </label>
+
+                <select id="theme" class="form-select">
+
+                    <option value="">Tous les thèmes</option>
+
+                    <?php foreach (array_unique(array_column($menus, 'theme')) as $theme): ?>
+
+                        <option value="<?= $escape($theme) ?>">
+                            <?= $escape($theme) ?>
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label for="regime" class="form-label">
+                    Régime alimentaire
+                </label>
+
+                <select id="regime" class="form-select">
+
+                    <option value="">Tous les régimes</option>
+
+                    <?php foreach (array_unique(array_column($menus, 'regime')) as $regime): ?>
+
+                        <option value="<?= $escape($regime) ?>">
+                            <?= $escape($regime) ?>
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+            </div>
+
+        </div>
+
+        <button type="button"
+                id="reset-filters"
+                class="btn btn-outline-secondary mt-3">
+            Réinitialiser les filtres
+        </button>
+
+    </div>
+
+</section>
+
+<p id="menu-count" role="status" aria-live="polite">
+    <?= count($menus) ?> menu(s) disponible(s)
+</p>
+
+<div id="no-menu-result"
+     class="alert alert-info d-none">
+    Aucun menu ne correspond à vos critères.
+</div>
+
+<?php if (empty($menus)): ?>
 
         <div class="alert alert-info text-center">
             Aucun menu disponible pour le moment.
@@ -35,7 +128,11 @@ $escape = static fn ($value): string =>
 
             <?php foreach ($menus as $menu): ?>
 
-                <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-lg-4 menu-item"
+     data-prix="<?= $escape($menu['prix']) ?>"
+     data-theme="<?= $escape($menu['theme']) ?>"
+     data-regime="<?= $escape($menu['regime']) ?>"
+     data-personnes="<?= (int) $menu['nombre_personnes_min'] ?>">
 
                     <article class="card h-100 shadow-sm">
 
@@ -132,3 +229,5 @@ $escape = static fn ($value): string =>
     <?php endif; ?>
 
 </main>
+
+<script src="/assets/js/menu-filters.js" defer></script>

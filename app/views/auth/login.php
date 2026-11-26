@@ -11,7 +11,11 @@ if (empty($_SESSION['login_csrf_token'])) {
         bin2hex(random_bytes(32));
 }
 
-$success = $_SESSION['password_reset_success'] ?? '';
+$success = $_SESSION['registration_success']
+    ?? $_SESSION['password_reset_success']
+    ?? '';
+
+unset($_SESSION['registration_success']);
 
 unset($_SESSION['password_reset_success']);
 

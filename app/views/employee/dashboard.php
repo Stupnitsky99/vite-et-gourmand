@@ -353,6 +353,19 @@ $labels = [
 
                                 <?php if (in_array(
                                     $order['statut'],
+                                    ['en_attente', 'acceptee', 'en_preparation'],
+                                    true
+                                )): ?>
+
+                                    <a href="/employe/commandes/<?= (int) $order['id'] ?>/modifier"
+                                       class="btn btn-outline-primary btn-sm mt-2">
+                                        Modifier
+                                    </a>
+
+                                <?php endif; ?>
+
+                                <?php if (in_array(
+                                    $order['statut'],
                                     Employee::CANCELLABLE_STATUSES,
                                     true
                                 )): ?>

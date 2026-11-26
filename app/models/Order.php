@@ -369,7 +369,30 @@ class Order
         }
     }
 
-    // Modifier une commande encore en attente.
+    // Recuperer une commande pour la gestion interne.
+    public function findForStaff(int $orderId): array|false
+    {
+        $stmt = $this->pdo->prepare("
+            SELECT c.*, m.titre AS menu_titre,
+                   u.nom, u.prenom, u.email, u.telephone
+            FROM commandes c
+            INNER JOIN menus m ON m.id = c.menu_id
+            INNER JOIN utilisateurs u ON u.id = c.utilisateur_id
+            WHERE c.id = :id
+        ");
+
+        $stmt->execute(['id' => $orderId]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public const STAFF_EDITABLE_STATUSES = [
+        'en_attente',
+        'acceptee',
+        'en_preparation'
+    ];
+
+    // Modifier une commande.
     public function update(
         int $orderId,
         int $userId,
@@ -378,7 +401,8 @@ class Order
         string $heureLivraison,
         string $adresseLivraison,
         string $villeLivraison,
-        int $prixAccepteCentimes
+        int $prixAccepteCentimes,
+        bool $staff = false
     ): bool {
         if ($orderId <= 0 || $userId <= 0) {
             throw new InvalidArgumentException(
@@ -430,7 +454,11 @@ class Order
                 );
             }
 
-            if ($order['statut'] !== 'en_attente') {
+            $allowedStatuses = $staff
+                ? self::STAFF_EDITABLE_STATUSES
+                : ['en_attente'];
+
+            if (!in_array($order['statut'], $allowedStatuses, true)) {
                 throw new RuntimeException(
                     'Cette commande ne peut plus être modifiée.'
                 );
@@ -477,7 +505,7 @@ class Order
                     prix_total = :prix_total
                 WHERE id = :order_id
                   AND utilisateur_id = :user_id
-                  AND statut = 'en_attente'
+                  AND statut = :current_status
             ");
 
             $stmt->execute([
@@ -490,11 +518,12 @@ class Order
                 'frais_livraison' => $prices['frais_livraison'],
                 'prix_total' => $prices['prix_total'],
                 'order_id' => $orderId,
-                'user_id' => $userId
+                'user_id' => $userId,
+                'current_status' => $order['statut']
             ]);
 
             // Le menu et le stock restent inchangés.
-            // Le statut reste également en_attente.
+            // Le statut actuel reste inchange.
             $this->pdo->commit();
 
             return true;
