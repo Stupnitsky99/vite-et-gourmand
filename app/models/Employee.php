@@ -13,7 +13,7 @@ class Employee
         'acceptee' => ['en_preparation'],
         'en_preparation' => ['en_livraison'],
         'en_livraison' => ['livree'],
-        'livree' => ['terminee'],
+        'livree' => ['attente_retour_materiel', 'terminee'], 'attente_retour_materiel' => ['terminee'],
         'terminee' => [],
         'annulee' => [],
         'refusee' => []

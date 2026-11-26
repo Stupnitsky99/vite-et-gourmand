@@ -118,6 +118,25 @@ class EmployeeController
 
             // Inviter le client à déposer un avis
             // lorsque la commande est terminée.
+            if ($status === 'attente_retour_materiel') {
+                try {
+                    $orderModel = new Order();
+                    $email = $orderModel->findCustomerEmail($orderId);
+
+                    if ($email !== null) {
+                        MailService::equipmentReturn(
+                            $email,
+                            $orderId
+                        );
+                    }
+                } catch (Throwable $e) {
+                    error_log(
+                        'Erreur notification retour matériel : '
+                        . $e->getMessage()
+                    );
+                }
+            }
+
             if ($status === 'terminee') {
                 try {
                     $orderModel = new Order();

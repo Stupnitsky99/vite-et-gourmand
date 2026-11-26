@@ -56,7 +56,7 @@ function getOrderStatus(string $status): array
             'label' => 'Livrée',
             'class' => 'text-bg-success'
         ],
-        'terminee' => [
+        'attente_retour_materiel' => ['label' => 'En attente du retour de matériel', 'class' => 'text-bg-warning'], 'terminee' => [
             'label' => 'Terminée',
             'class' => 'text-bg-success'
         ],
@@ -96,7 +96,7 @@ foreach ($orders as $order) {
 
     if (in_array(
         $status,
-        ['livree', 'terminee'],
+        ['livree', 'attente_retour_materiel', 'terminee'],
         true
     )) {
         $completedOrders++;
