@@ -10,6 +10,7 @@ require_once __DIR__ . '/../app/controllers/AuthController.php';
 require_once __DIR__ . '/../app/controllers/PasswordResetController.php';
 require_once __DIR__ . '/../app/controllers/ContactController.php';
 require_once __DIR__ . '/../app/controllers/HomeController.php';
+require_once __DIR__ . '/../app/controllers/LegalController.php';
 require_once __DIR__ . '/../app/controllers/MenuController.php';
 require_once __DIR__ . '/../app/controllers/OrderController.php';
 require_once __DIR__ . '/../app/controllers/DeliveryController.php';
@@ -696,6 +697,31 @@ if ($uri === '/admin/statistiques') {
 // =====================================
 
 switch ($uri) {
+
+    case '/mentions-legales':
+
+        if ($method !== 'GET') {
+            http_response_code(405);
+            header('Allow: GET');
+            break;
+        }
+
+        $controller = new LegalController();
+        $controller->mentionsLegales();
+        break;
+
+    case '/cgv':
+
+        if ($method !== 'GET') {
+            http_response_code(405);
+            header('Allow: GET');
+            break;
+        }
+
+        $controller = new LegalController();
+        $controller->cgv();
+        break;
+
     case '/':
         if ($method !== 'GET') {
             http_response_code(405);
