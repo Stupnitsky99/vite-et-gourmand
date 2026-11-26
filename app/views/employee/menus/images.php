@@ -30,6 +30,7 @@ $menuId = (int) $menu['id'];
         href="/assets/bootstrap/css/bootstrap.min.css"
         rel="stylesheet"
     >
+    <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
 <body class="bg-light">

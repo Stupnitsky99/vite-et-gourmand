@@ -734,3 +734,186 @@ footer :focus-visible,
     background-repeat: no-repeat;
 }
 
+
+/* ==========================================
+   ACCESSIBILITE ET RESPONSIVE
+   ========================================== */
+
+html {
+    scroll-padding-top: 90px;
+}
+
+body {
+    overflow-wrap: break-word;
+}
+
+img {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid #234d3c;
+    outline-offset: 3px;
+}
+
+.hero :focus-visible,
+.home-cta :focus-visible,
+.navbar :focus-visible,
+footer :focus-visible {
+    outline-color: #f5d9b6;
+}
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    font-size: 1rem;
+}
+
+.btn {
+    min-height: 44px;
+}
+
+.form-check-input {
+    min-width: 20px;
+    min-height: 20px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+}
+
+.card,
+.card-body,
+.row > * {
+    min-width: 0;
+}
+
+.text-muted {
+    color: #59635e !important;
+}
+
+::placeholder {
+    color: #626b65 !important;
+    opacity: 1;
+}
+
+textarea {
+    resize: vertical;
+}
+
+@media (max-width: 991.98px) {
+
+    .order-summary {
+        position: static;
+        top: auto;
+    }
+
+    .navbar-nav .nav-link {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .container,
+    .container-fluid {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    main h1 {
+        font-size: 1.9rem;
+    }
+
+    main h2 {
+        font-size: 1.5rem;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+
+    .modal-dialog {
+        margin: 12px;
+    }
+
+    .breadcrumb {
+        flex-wrap: wrap;
+    }
+
+    .btn-group {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* Accessibilite des interfaces internes */
+
+.navbar-brand {
+    white-space: normal;
+}
+
+.table-responsive:focus-visible {
+    outline: 3px solid #234d3c;
+    outline-offset: 2px;
+}
+
+.table .form-select {
+    min-width: 150px;
+}
+
+.table input[type="time"] {
+    min-width: 120px;
+}
+
+.modal-footer {
+    flex-wrap: wrap;
+}
+
+.badge {
+    white-space: normal;
+    line-height: 1.4;
+}
+
+@media (max-width: 575.98px) {
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .navbar .container-fluid {
+        gap: 10px;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+    }
+
+}
+

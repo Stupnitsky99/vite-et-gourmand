@@ -38,6 +38,7 @@ $labels = [
         href="/assets/bootstrap/css/bootstrap.min.css"
         rel="stylesheet"
     >
+    <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
 <body class="bg-light">
@@ -210,20 +211,20 @@ $labels = [
 
             <!-- Liste des commandes -->
 
-            <div class="table-responsive">
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Tableau avec défilement horizontal">
 
-                <table class="table table-hover align-middle">
+                <table class="table table-hover align-middle"><caption class="visually-hidden">Liste des commandes clients</caption>
 
                     <thead class="table-dark">
                         <tr>
-                            <th>N°</th>
-                            <th>Client</th>
-                            <th>Menu</th>
-                            <th>Personnes</th>
-                            <th>Prestation</th>
-                            <th>Total</th>
-                            <th>Statut</th>
-                            <th>Action</th>
+                            <th scope="col">N°</th>
+                            <th scope="col">Client</th>
+                            <th scope="col">Menu</th>
+                            <th scope="col">Personnes</th>
+                            <th scope="col">Prestation</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Action</th>
                         </tr>
                     </thead>
 
@@ -323,7 +324,7 @@ $labels = [
                                         <select
                                             name="statut"
                                             class="form-select form-select-sm mb-2"
-                                            aria-label="Nouveau statut"
+                                            aria-label="Nouveau statut de la commande <?= (int) $order['id'] ?>"
                                             required
                                         >
 
@@ -422,7 +423,7 @@ $labels = [
 
         <div
             class="modal fade"
-            id="cancelModal<?= (int) $order['id'] ?>"
+            id="cancelModal<?= (int) $order['id'] ?>" aria-labelledby="cancelTitle<?= (int) $order['id'] ?>"
             tabindex="-1"
             aria-hidden="true"
         >
@@ -438,7 +439,7 @@ $labels = [
 
                         <div class="modal-header">
 
-                            <h2 class="modal-title fs-5">
+                            <h2 class="modal-title fs-5" id="cancelTitle<?= (int) $order['id'] ?>">
                                 Annuler la commande
                                 #<?= (int) $order['id'] ?>
                             </h2>
@@ -467,12 +468,12 @@ $labels = [
 
                             <div class="mb-3">
 
-                                <label class="form-label">
+                                <label class="form-label" for="cancelContact<?= (int) $order['id'] ?>">
                                     Mode de contact *
                                 </label>
 
                                 <select
-                                    name="mode_contact_annulation"
+                                    name="mode_contact_annulation" id="cancelContact<?= (int) $order['id'] ?>"
                                     class="form-select"
                                     required
                                 >
@@ -495,12 +496,12 @@ $labels = [
 
                             <div class="mb-3">
 
-                                <label class="form-label">
+                                <label class="form-label" for="cancelReason<?= (int) $order['id'] ?>">
                                     Motif de l'annulation *
                                 </label>
 
                                 <textarea
-                                    name="motif_annulation"
+                                    name="motif_annulation" id="cancelReason<?= (int) $order['id'] ?>"
                                     class="form-control"
                                     rows="4"
                                     required

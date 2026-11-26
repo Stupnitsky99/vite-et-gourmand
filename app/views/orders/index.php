@@ -366,7 +366,7 @@ foreach ($orders as $order) {
 
             <?php else: ?>
 
-                <div class="table-responsive">
+                <div class="table-responsive" tabindex="0" role="region" aria-label="Tableau avec défilement horizontal">
 
                     <table
                         class="table table-hover

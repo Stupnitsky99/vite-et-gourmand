@@ -24,6 +24,7 @@ function e(mixed $value): string
 
     <link href="/assets/bootstrap/css/bootstrap.min.css"
           rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
 <body class="bg-light">
@@ -69,16 +70,16 @@ function e(mixed $value): string
 
             <div class="card-body p-4">
 
-                <div class="table-responsive">
+                <div class="table-responsive" tabindex="0" role="region" aria-label="Tableau avec défilement horizontal">
 
-                    <table class="table align-middle">
+                    <table class="table align-middle"><caption class="visually-hidden">Modification des horaires hebdomadaires</caption>
 
                         <thead class="table-dark">
                             <tr>
-                                <th>Jour</th>
-                                <th>Ouverture</th>
-                                <th>Fermeture</th>
-                                <th>Jour fermé</th>
+                                <th scope="col">Jour</th>
+                                <th scope="col">Ouverture</th>
+                                <th scope="col">Fermeture</th>
+                                <th scope="col">Jour fermé</th>
                             </tr>
                         </thead>
 
@@ -92,7 +93,7 @@ function e(mixed $value): string
 
                             <tr class="horaire-row">
 
-                                <th>
+                                <th scope="row">
                                     <?= e(ucfirst($jour)) ?>
                                 </th>
 
