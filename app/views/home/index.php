@@ -67,6 +67,12 @@ function escapeHome(mixed $value): string
 
                 <div class="col-lg-5 text-center">
 
+                    <img src="/assets/images/savoir-faire.webp"
+     alt="Le savoir-faire de notre équipe de traiteurs"
+     class="home-photo mb-4"
+     loading="lazy"
+     decoding="async">
+
                     <div class="experience-block">
 
                         <span class="experience-number">
@@ -213,6 +219,67 @@ function escapeHome(mixed $value): string
                         </p>
 
                     </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- VOS EVENEMENTS -->
+
+    <section class="section-white section-spacing">
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+
+                    <p class="section-label">
+                        Vos événements
+                    </p>
+
+                    <h2 class="mb-4">
+                        Chaque occasion mérite un moment gourmand.
+                    </h2>
+
+                    <p>
+                        Mariages, anniversaires, repas de famille
+                        ou événements professionnels : Vite &amp; Gourmand
+                        vous accompagne dans vos moments importants.
+                    </p>
+
+                    <p>
+                        Découvrez nos différentes formules et
+                        choisissez le menu adapté à votre événement.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+
+                        <a href="/menus"
+                           class="btn btn-primary">
+                            Découvrir nos menus
+                        </a>
+
+                        <a href="/contact"
+                           class="btn btn-outline-primary">
+                            Parlons de votre événement
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <img src="/assets/images/evenements.webp"
+                         alt="Présentation d'une réception avec service traiteur"
+                         class="home-photo home-event-photo"
+                         loading="lazy"
+                         decoding="async">
 
                 </div>
 
