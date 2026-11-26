@@ -92,7 +92,7 @@ class Employee
             SELECT id
             FROM utilisateurs
             WHERE id = :id
-              AND role = 'employe'
+              AND role IN ('employe', 'administrateur')
               AND actif = 1
         ");
 

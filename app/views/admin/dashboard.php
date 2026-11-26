@@ -177,7 +177,11 @@ $cards = [
                 et du chiffre d'affaires.
             </p>
 
-            <a href="/admin/statistiques"
+            <a href="/employe" class="btn btn-primary m-2">
+    Gestion des commandes et du catalogue
+</a>
+
+<a href="/admin/statistiques"
                 class="btn btn-success">
 
                     Consulter les statistiques

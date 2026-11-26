@@ -12,7 +12,42 @@ class AuthController
         $this->userModel = new User();
     }
 
-    // Inscrire un nouvel utilisateur
+    public function showRegister(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!empty($_SESSION['user_id'])) {
+            header('Location: ' . $this->getDestination(
+                $_SESSION['user_role'] ?? ''
+            ));
+            exit;
+        }
+
+        $_SESSION['register_csrf_token'] ??=
+            bin2hex(random_bytes(32));
+
+        $data = User::profileData([]);
+        $errors = [];
+
+        $this->renderRegister($data, $errors);
+    }
+
+    private function renderRegister(
+        array $data,
+        array $errors
+    ): void {
+        $csrfToken = $_SESSION['register_csrf_token'];
+        $pageTitle = 'Inscription - Vite & Gourmand';
+
+        ob_start();
+        require __DIR__ . '/../views/auth/register.php';
+        $content = ob_get_clean();
+
+        require __DIR__ . '/../views/layouts/main.php';
+    }
+
     public function register(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -20,55 +55,100 @@ class AuthController
             return;
         }
 
-        $data = [
-            'nom' => trim($_POST['nom'] ?? ''),
-            'prenom' => trim($_POST['prenom'] ?? ''),
-            'email' => strtolower(trim($_POST['email'] ?? '')),
-            'telephone' => trim($_POST['telephone'] ?? ''),
-            'adresse' => trim($_POST['adresse'] ?? ''),
-            'mot_de_passe' => $_POST['mot_de_passe'] ?? '',
-        ];
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
 
-        foreach ($data as $value) {
-            if ($value === '') {
-                http_response_code(422);
-                echo 'Tous les champs sont obligatoires.';
-                return;
+        if (!empty($_SESSION['user_id'])) {
+            http_response_code(403);
+            return;
+        }
+
+        $token = $_POST['csrf_token'] ?? '';
+
+        if (
+            !is_string($token) ||
+            empty($_SESSION['register_csrf_token']) ||
+            !hash_equals(
+                $_SESSION['register_csrf_token'],
+                $token
+            )
+        ) {
+            http_response_code(403);
+            exit('Jeton de securite invalide.');
+        }
+
+        $data = User::profileData($_POST);
+        $errors = User::validateProfile($data);
+
+        $password = $_POST['mot_de_passe'] ?? '';
+        $confirmation = $_POST['confirmation'] ?? '';
+
+        if (
+            !is_string($password) ||
+            strlen($password) < 12 ||
+            strlen($password) > 72 ||
+            !preg_match('/[A-Z]/', $password) ||
+            !preg_match('/[a-z]/', $password) ||
+            !preg_match('/[0-9]/', $password) ||
+            !preg_match('/[^a-zA-Z0-9\s]/', $password)
+        ) {
+            $errors[] = 'Le mot de passe ne respecte pas les conditions de securite.';
+        }
+
+        if ($password !== $confirmation) {
+            $errors[] = 'Les mots de passe ne correspondent pas.';
+        }
+
+        try {
+            if (
+                !$errors &&
+                $this->userModel->findByEmail($data['email'])
+            ) {
+                $errors[] = 'Cette adresse email est deja utilisee.';
             }
+
+            if (!$errors) {
+
+                $newUser = $data;
+                $newUser['mot_de_passe'] = $password;
+
+                if (!$this->userModel->create($newUser)) {
+                    throw new RuntimeException(
+                        'Creation du compte impossible.'
+                    );
+                }
+
+                MailService::welcome(
+                    $data['email'],
+                    $data['prenom']
+                );
+
+                unset($_SESSION['register_csrf_token']);
+
+                $_SESSION['registration_success'] =
+                    'Votre compte a ete cree. Vous pouvez vous connecter.';
+
+                header('Location: /connexion', true, 303);
+                exit;
+            }
+
+        } catch (PDOException $e) {
+
+            if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
+                $errors[] = 'Cette adresse email est deja utilisee.';
+            } else {
+                error_log($e->getMessage());
+                $errors[] = 'Une erreur technique est survenue.';
+            }
+
+        } catch (RuntimeException $e) {
+            error_log($e->getMessage());
+            $errors[] = 'Une erreur technique est survenue.';
         }
 
-        if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-            http_response_code(422);
-            echo 'Adresse email invalide.';
-            return;
-        }
-
-        if (strlen($data['mot_de_passe']) < 12) {
-            http_response_code(422);
-            echo 'Le mot de passe doit contenir au moins 12 caractères.';
-            return;
-        }
-
-        if ($this->userModel->findByEmail($data['email'])) {
-            http_response_code(409);
-            echo 'Cette adresse email est déjà utilisée.';
-            return;
-        }
-
-        if (!$this->userModel->create($data)) {
-    http_response_code(500);
-    echo 'Impossible de créer le compte.';
-    return;
-}
-
-// Envoyer le mail de bienvenue après inscription.
-MailService::welcome(
-    $data['email'],
-    $data['prenom']
-);
-
-        http_response_code(201);
-        echo 'Inscription réussie.';
+        http_response_code(422);
+        $this->renderRegister($data, $errors);
     }
 
     // Déterminer la destination selon le rôle

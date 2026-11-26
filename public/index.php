@@ -7,6 +7,7 @@ declare(strict_types=1);
 // =====================================
 
 require_once __DIR__ . '/../app/controllers/AuthController.php';
+require_once __DIR__ . '/../app/controllers/AccountController.php';
 require_once __DIR__ . '/../app/controllers/PasswordResetController.php';
 require_once __DIR__ . '/../app/controllers/ContactController.php';
 require_once __DIR__ . '/../app/controllers/HomeController.php';
@@ -32,6 +33,39 @@ $uri = parse_url(
 );
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if ($uri === '/inscription') {
+
+    if ($method !== 'GET') {
+        http_response_code(405);
+        header('Allow: GET');
+        exit;
+    }
+
+    $controller = new AuthController();
+    $controller->showRegister();
+    exit;
+}
+
+if ($uri === '/mon-compte') {
+
+    $controller = new AccountController();
+
+    if ($method === 'GET') {
+        $controller->index();
+    } elseif ($method === 'POST') {
+        $controller->update();
+    } else {
+        http_response_code(405);
+        header('Allow: GET, POST');
+    }
+
+    exit;
+}
 
 // =====================================
 // FORMULAIRE DE CONTACT
@@ -244,20 +278,21 @@ if ($uri === '/commandes') {
 // =====================================
 
 if (preg_match(
-    '#^/commandes/([1-9][0-9]*)/modifier$#',
+    '#^/(employe/)?commandes/([1-9][0-9]*)/modifier$#',
     $uri,
     $matches
 )) {
     $controller = new OrderController();
-    $orderId = (int) $matches[1];
+    $orderId = (int) $matches[2];
+    $staff = $matches[1] === 'employe/';
 
     if ($method === 'GET') {
         // Afficher le formulaire de modification.
-        $controller->edit($orderId);
+        $controller->edit($orderId, $staff);
 
     } elseif ($method === 'POST') {
         // Enregistrer les modifications.
-        $controller->update($orderId);
+        $controller->update($orderId, $staff);
 
     } else {
         http_response_code(405);

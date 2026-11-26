@@ -19,6 +19,7 @@ function escapeEdit(mixed $value): string
     );
 }
 
+$staff = $staff ?? false;
 $orderId = (int) $order['id'];
 $menuId = (int) $order['menu_id'];
 $nombrePersonnes = (int) $order['nombre_personnes'];
@@ -65,7 +66,7 @@ $prixTotal = number_format(
     <title>Modifier ma commande - Vite & Gourmand</title>
 
     <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        href="/assets/bootstrap/css/bootstrap.min.css"
         rel="stylesheet"
     >
 </head>
@@ -75,10 +76,10 @@ $prixTotal = number_format(
 <main class="container py-5" style="max-width: 850px;">
 
     <a
-        href="/commandes/<?= $orderId ?>"
+        href="<?= $staff ? '/employe' : '/commandes/' . $orderId ?>"
         class="btn btn-outline-secondary mb-4"
     >
-        Retour à ma commande
+        <?= $staff ? 'Retour aux commandes' : 'Retour à ma commande' ?>
     </a>
 
     <div class="card shadow-sm">
@@ -86,12 +87,14 @@ $prixTotal = number_format(
         <div class="card-body p-4">
 
             <h1 class="h3 mb-3">
-                Modifier ma commande n°<?= $orderId ?>
+                Modifier la commande n°<?= $orderId ?>
             </h1>
 
             <p class="text-muted">
-                Vous pouvez modifier votre commande
-                tant qu'elle est en attente.
+                <?= $staff
+                    ? 'Modification apres accord du client.'
+                    : "Vous pouvez modifier votre commande tant qu'elle est en attente."
+                ?>
             </p>
 
             <div class="alert alert-info">
@@ -105,7 +108,7 @@ $prixTotal = number_format(
 
             <form
                 id="editOrderForm"
-                action="/commandes/<?= $orderId ?>/modifier"
+                action="<?= $staff ? '/employe' : '' ?>/commandes/<?= $orderId ?>/modifier"
                 method="POST"
             >
 
@@ -235,6 +238,43 @@ $prixTotal = number_format(
                 </div>
 
                 <hr>
+
+                <?php if ($staff): ?>
+
+                    <div class="alert alert-info">
+                        <strong>Client :</strong>
+                        <?= escapeEdit($order['prenom'] . ' ' . $order['nom']) ?>
+                        <div><?= escapeEdit($order['email']) ?></div>
+                        <div><?= escapeEdit($order['telephone']) ?></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mode_contact" class="form-label">
+                            Mode de contact
+                        </label>
+
+                        <select id="mode_contact" name="mode_contact"
+                                class="form-select" required>
+                            <option value="">Selectionner</option>
+                            <option value="telephone">Telephone</option>
+                            <option value="email">Email</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input type="checkbox"
+                               class="form-check-input"
+                               id="contact_confirme"
+                               name="contact_confirme"
+                               value="1" required>
+
+                        <label class="form-check-label" for="contact_confirme">
+                            Je confirme avoir contacte le client
+                            et obtenu son accord.
+                        </label>
+                    </div>
+
+                <?php endif; ?>
 
                 <h2 class="h5 mb-3">
                     Nouveau devis
@@ -379,10 +419,11 @@ boutonCalculer.addEventListener('click', async function() {
     try {
         const response = await fetch('/api/livraison/devis', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(donnees)
+            body: new URLSearchParams({
+                ...donnees,
+                order_id: '<?= $orderId ?>',
+                csrf_token: form.elements.csrf_token.value
+            })
         });
 
         const devis = await response.json();
@@ -396,8 +437,8 @@ boutonCalculer.addEventListener('click', async function() {
 
         // Les champs attendus sont les mêmes que
         // ceux du formulaire de création de commande.
-        const total = Number(devis.total_centimes);
-        const livraison = Number(devis.frais_centimes);
+        const total = Number(devis.prix_total_centimes);
+        const livraison = Number(devis.frais_livraison_centimes);
 
         if (
             !Number.isSafeInteger(total) ||

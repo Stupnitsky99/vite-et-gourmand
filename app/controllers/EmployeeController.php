@@ -32,7 +32,7 @@ class EmployeeController
         }
 
         if (
-            ($_SESSION['user_role'] ?? '') !== 'employe' ||
+            !in_array($_SESSION['user_role'] ?? '', ['employe', 'administrateur'], true) ||
             !$this->employeeModel->isEmployee(
                 (int) $_SESSION['user_id']
             )
