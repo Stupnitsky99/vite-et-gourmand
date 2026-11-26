@@ -13,40 +13,42 @@ function escapeHome(mixed $value): string
 
 <main>
 
-    <!-- Présentation de l'entreprise -->
+    <!-- BANNIERE PRINCIPALE -->
 
-    <section class="bg-light py-5">
+    <section class="hero text-center">
 
-        <div class="container text-center py-5">
+        <div class="container">
 
-            <h1 class="display-5 fw-bold">
-                Bienvenue chez Vite &amp; Gourmand
-            </h1>
-
-            <p class="lead mt-3">
-                Votre traiteur à Bordeaux depuis 25 ans.
+            <p class="hero-label mb-4">
+                Traiteur à Bordeaux depuis 25 ans
             </p>
 
-            <p class="text-muted">
-                Découvrez nos menus pour vos événements
-                et profitez de notre savoir-faire.
+            <h1>
+                Des moments gourmands,<br>
+                des souvenirs inoubliables.
+            </h1>
+
+            <p class="lead mb-4">
+                Vite &amp; Gourmand accompagne vos événements
+                avec des menus savoureux, variés et adaptés
+                à vos envies.
             </p>
 
             <div class="d-flex justify-content-center
                         flex-wrap gap-3 mt-4">
 
                 <a href="/menus"
-                   class="btn btn-success btn-lg">
+                   class="btn btn-light btn-lg">
+
                     Découvrir nos menus
+
                 </a>
 
-                <a href="/connexion"
-                   class="btn btn-outline-dark btn-lg">
-                    Mon espace
-                </a>
                 <a href="/contact"
-                class="btn btn-outline-success btn-lg">
+                   class="btn btn-outline-light btn-lg">
+
                     Contactez-nous
+
                 </a>
 
             </div>
@@ -55,23 +57,109 @@ function escapeHome(mixed $value): string
 
     </section>
 
-    <!-- Présentation du savoir-faire -->
+    <!-- PRESENTATION DE L'ENTREPRISE -->
 
-    <section class="container py-5">
+    <section class="section-white section-spacing">
 
-        <h2 class="text-center fw-bold mb-4">
-            Notre savoir-faire
-        </h2>
+        <div class="container">
 
-        <div class="row g-4">
+            <div class="row align-items-center g-5">
 
-            <div class="col-md-4">
+                <div class="col-lg-5 text-center">
 
-                <article class="card h-100 border-0 shadow-sm">
+                    <div class="experience-block">
 
-                    <div class="card-body p-4 text-center">
+                        <span class="experience-number">
+                            25
+                        </span>
 
-                        <h3 class="h5 fw-bold">
+                        <p class="fs-4 fw-bold mb-0">
+                            ans de savoir-faire
+                        </p>
+
+                        <p class="mb-0">
+                            À Bordeaux
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-7">
+
+                    <p class="section-label">
+                        Notre histoire
+                    </p>
+
+                    <h2 class="mb-4">
+                        La passion du goût,
+                        le plaisir de partager.
+                    </h2>
+
+                    <p>
+                        Depuis 25 ans, Vite &amp; Gourmand
+                        accompagne les particuliers et les
+                        professionnels dans l'organisation
+                        de leurs repas et événements.
+                    </p>
+
+                    <p>
+                        Repas de famille, fêtes, réceptions
+                        ou événements professionnels :
+                        découvrez des menus adaptés à vos
+                        besoins et à vos préférences alimentaires.
+                    </p>
+
+                    <a href="/menus"
+                       class="btn btn-primary mt-3">
+
+                        Explorer nos menus
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NOTRE SAVOIR-FAIRE -->
+
+    <section class="section-spacing">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    Nos engagements
+                </p>
+
+                <h2>
+                    Notre savoir-faire à votre service
+                </h2>
+
+                <p class="text-muted">
+                    Une prestation adaptée à vos événements
+                    et à vos envies.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <article class="feature-card">
+
+                        <span class="feature-number"
+                              aria-hidden="true">
+                            01
+                        </span>
+
+                        <h3 class="h4">
                             Des menus variés
                         </h3>
 
@@ -80,19 +168,20 @@ function escapeHome(mixed $value): string
                             à vos envies et à vos régimes alimentaires.
                         </p>
 
-                    </div>
+                    </article>
 
-                </article>
+                </div>
 
-            </div>
+                <div class="col-md-4">
 
-            <div class="col-md-4">
+                    <article class="feature-card">
 
-                <article class="card h-100 border-0 shadow-sm">
+                        <span class="feature-number"
+                              aria-hidden="true">
+                            02
+                        </span>
 
-                    <div class="card-body p-4 text-center">
-
-                        <h3 class="h5 fw-bold">
+                        <h3 class="h4">
                             Une équipe expérimentée
                         </h3>
 
@@ -101,19 +190,20 @@ function escapeHome(mixed $value): string
                             de vos moments importants.
                         </p>
 
-                    </div>
+                    </article>
 
-                </article>
+                </div>
 
-            </div>
+                <div class="col-md-4">
 
-            <div class="col-md-4">
+                    <article class="feature-card">
 
-                <article class="card h-100 border-0 shadow-sm">
+                        <span class="feature-number"
+                              aria-hidden="true">
+                            03
+                        </span>
 
-                    <div class="card-body p-4 text-center">
-
-                        <h3 class="h5 fw-bold">
+                        <h3 class="h4">
                             Un service de livraison
                         </h3>
 
@@ -122,9 +212,9 @@ function escapeHome(mixed $value): string
                             de notre service de livraison.
                         </p>
 
-                    </div>
+                    </article>
 
-                </article>
+                </div>
 
             </div>
 
@@ -132,21 +222,30 @@ function escapeHome(mixed $value): string
 
     </section>
 
-    <!-- Avis clients -->
+    <!-- AVIS CLIENTS -->
 
-    <section class="bg-light py-5" id="avis">
+    <section class="section-white section-spacing"
+             id="avis">
 
         <div class="container">
 
-            <h2 class="text-center fw-bold mb-3">
-                Les avis de nos clients
-            </h2>
+            <div class="section-heading">
+
+                <p class="section-label">
+                    Votre satisfaction
+                </p>
+
+                <h2>
+                    Les avis de nos clients
+                </h2>
+
+            </div>
 
             <?php if ($nombreAvis > 0): ?>
 
                 <div class="text-center mb-5">
 
-                    <p class="display-6 fw-bold mb-1">
+                    <p class="display-5 fw-bold text-primary mb-1">
 
                         <?= number_format(
                             $noteMoyenne,
@@ -158,8 +257,10 @@ function escapeHome(mixed $value): string
                     </p>
 
                     <p class="text-muted">
-                        Moyenne sur <?= $nombreAvis ?>
+
+                        Moyenne sur <?= (int) $nombreAvis ?>
                         avis validé<?= $nombreAvis > 1 ? 's' : '' ?>
+
                     </p>
 
                 </div>
@@ -168,37 +269,32 @@ function escapeHome(mixed $value): string
 
                     <?php foreach ($avis as $item): ?>
 
+                        <?php
+                        $note = max(
+                            0,
+                            min(5, (int) $item['note'])
+                        );
+                        ?>
+
                         <div class="col-md-6 col-lg-4">
 
-                            <article class="card h-100
-                                            border-0 shadow-sm">
+                            <article class="card h-100">
 
                                 <div class="card-body p-4">
 
-                                    <div class="text-warning fs-5 mb-3"
+                                    <div class="review-stars mb-3"
                                          aria-hidden="true">
 
-                                        <?= str_repeat(
-                                            '★',
-                                            max(0, min(
-                                                5,
-                                                (int) $item['note']
-                                            ))
-                                        ) ?>
+                                        <?= str_repeat('★', $note) ?>
 
-                                        <?= str_repeat(
-                                            '☆',
-                                            5 - max(0, min(
-                                                5,
-                                                (int) $item['note']
-                                            ))
-                                        ) ?>
+                                        <?= str_repeat('☆', 5 - $note) ?>
 
                                     </div>
 
                                     <p class="fw-bold">
-                                        Note :
-                                        <?= (int) $item['note'] ?>/5
+
+                                        Note : <?= $note ?>/5
+
                                     </p>
 
                                     <p class="text-break">
@@ -239,9 +335,11 @@ function escapeHome(mixed $value): string
 
             <?php else: ?>
 
-                <p class="text-center text-muted mt-4">
+                <p class="text-center text-muted">
+
                     Les premiers avis de nos clients
                     seront bientôt disponibles.
+
                 </p>
 
             <?php endif; ?>
@@ -250,100 +348,168 @@ function escapeHome(mixed $value): string
 
     </section>
 
-    <!-- Horaires d'ouverture -->
+    <!-- HORAIRES D'OUVERTURE -->
 
-    <section class="container py-5" id="horaires">
+    <section class="section-spacing"
+             id="horaires">
 
-        <h2 class="text-center fw-bold mb-4">
-            Nos horaires d'ouverture
-        </h2>
+        <div class="container">
 
-        <div class="row justify-content-center">
+            <div class="section-heading">
 
-            <div class="col-md-8 col-lg-6">
+                <p class="section-label">
+                    À votre disposition
+                </p>
 
-                <div class="card border-0 shadow-sm">
+                <h2>
+                    Nos horaires d'ouverture
+                </h2>
 
-                    <div class="card-body p-4">
+            </div>
 
-                        <table class="table align-middle mb-0">
+            <div class="row justify-content-center">
 
-                            <caption class="visually-hidden">
-                                Horaires d'ouverture de la semaine
-                            </caption>
+                <div class="col-md-8 col-lg-6">
 
-                            <thead>
+                    <div class="card">
 
-                                <tr>
-                                    <th scope="col">Jour</th>
-                                    <th scope="col">Horaires</th>
-                                </tr>
+                        <div class="card-body">
 
-                            </thead>
+                            <div class="table-responsive">
 
-                            <tbody>
+                                <table class="table align-middle mb-0">
 
-                            <?php foreach ($jours as $jour): ?>
+                                    <caption class="visually-hidden">
 
-                                <?php
-                                $horaire = $horaires[$jour] ?? null;
-                                ?>
+                                        Horaires d'ouverture de la semaine
 
-                                <tr>
+                                    </caption>
 
-                                    <th scope="row">
+                                    <thead>
 
-                                        <?= escapeHome(
-                                            ucfirst($jour)
-                                        ) ?>
+                                        <tr>
 
-                                    </th>
+                                            <th scope="col">
+                                                Jour
+                                            </th>
 
-                                    <td>
+                                            <th scope="col">
+                                                Horaires
+                                            </th>
 
-                                        <?php if (!$horaire): ?>
+                                        </tr>
 
-                                            <span class="text-muted">
-                                                Non renseigné
-                                            </span>
+                                    </thead>
 
-                                        <?php elseif ($horaire['ferme']): ?>
+                                    <tbody>
 
-                                            <span class="text-danger">
-                                                Fermé
-                                            </span>
+                                        <?php foreach ($jours as $jour): ?>
 
-                                        <?php else: ?>
+                                            <?php
+                                            $horaire =
+                                                $horaires[$jour] ?? null;
+                                            ?>
 
-                                            <?= escapeHome(substr(
-                                                $horaire['heure_ouverture'],
-                                                0,
-                                                5
-                                            )) ?>
+                                            <tr>
 
-                                            -
+                                                <th scope="row">
 
-                                            <?= escapeHome(substr(
-                                                $horaire['heure_fermeture'],
-                                                0,
-                                                5
-                                            )) ?>
+                                                    <?= escapeHome(
+                                                        ucfirst($jour)
+                                                    ) ?>
 
-                                        <?php endif; ?>
+                                                </th>
 
-                                    </td>
+                                                <td>
 
-                                </tr>
+                                                    <?php if (!$horaire): ?>
 
-                            <?php endforeach; ?>
+                                                        <span class="text-muted">
+                                                            Non renseigné
+                                                        </span>
 
-                            </tbody>
+                                                    <?php elseif ($horaire['ferme']): ?>
 
-                        </table>
+                                                        <span class="text-danger">
+                                                            Fermé
+                                                        </span>
+
+                                                    <?php else: ?>
+
+                                                        <?= escapeHome(substr(
+                                                            $horaire['heure_ouverture'],
+                                                            0,
+                                                            5
+                                                        )) ?>
+
+                                                        -
+
+                                                        <?= escapeHome(substr(
+                                                            $horaire['heure_fermeture'],
+                                                            0,
+                                                            5
+                                                        )) ?>
+
+                                                    <?php endif; ?>
+
+                                                </td>
+
+                                            </tr>
+
+                                        <?php endforeach; ?>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
                 </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- APPEL A L'ACTION -->
+
+    <section class="home-cta text-center">
+
+        <div class="container">
+
+            <h2 class="mb-3">
+
+                Préparons ensemble votre prochain événement.
+
+            </h2>
+
+            <p class="lead mb-4">
+
+                Découvrez nos menus ou contactez notre équipe.
+
+            </p>
+
+            <div class="d-flex justify-content-center
+                        flex-wrap gap-3">
+
+                <a href="/menus"
+                   class="btn btn-light btn-lg">
+
+                    Voir les menus
+
+                </a>
+
+                <a href="/contact"
+                   class="btn btn-outline-light btn-lg">
+
+                    Nous contacter
+
+                </a>
 
             </div>
 
