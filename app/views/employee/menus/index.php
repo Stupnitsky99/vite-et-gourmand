@@ -28,6 +28,7 @@ function e(mixed $value): string
         href="/assets/bootstrap/css/bootstrap.min.css"
         rel="stylesheet"
     >
+    <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
 <body class="bg-light">
@@ -103,7 +104,7 @@ function e(mixed $value): string
 
         <div class="card-body">
 
-            <div class="table-responsive">
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Tableau avec défilement horizontal">
 
                 <table class="table table-hover align-middle">
 

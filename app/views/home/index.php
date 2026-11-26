@@ -375,7 +375,7 @@ function escapeHome(mixed $value): string
 
                         <div class="card-body">
 
-                            <div class="table-responsive">
+                            <div class="table-responsive" tabindex="0" role="region" aria-label="Tableau avec défilement horizontal">
 
                                 <table class="table align-middle mb-0">
 

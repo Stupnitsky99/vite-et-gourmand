@@ -40,6 +40,7 @@ foreach ($statistics as $row) {
     <link rel="stylesheet"
           href="/assets/bootstrap/css/bootstrap.min.css">
 
+    <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
 <body class="bg-light">
@@ -317,7 +318,7 @@ foreach ($statistics as $row) {
 
                                     </div>
 
-                                    <div class="progress"
+                                    <div class="progress" aria-hidden="true"
                                          style="height: 24px">
 
                                         <div class="progress-bar bg-primary"
@@ -381,7 +382,7 @@ foreach ($statistics as $row) {
 
                                     </div>
 
-                                    <div class="progress"
+                                    <div class="progress" aria-hidden="true"
                                          style="height: 24px">
 
                                         <div class="progress-bar bg-success"
@@ -418,9 +419,9 @@ foreach ($statistics as $row) {
                         Détail des statistiques
                     </h2>
 
-                    <div class="table-responsive">
+                    <div class="table-responsive" tabindex="0" role="region" aria-label="Tableau avec défilement horizontal">
 
-                        <table class="table table-hover align-middle">
+                        <table class="table table-hover align-middle"><caption class="visually-hidden">Statistiques commerciales par menu</caption>
 
                             <thead class="table-light">
 
@@ -467,7 +468,7 @@ foreach ($statistics as $row) {
 
                                 <tr>
 
-                                    <td>Total</td>
+                                    <th scope="row">Total</th>
                                     <td><?= $totalOrders ?></td>
                                     <td><?= $totalPeople ?></td>
                                     <td><?= $money($totalRevenue) ?></td>
