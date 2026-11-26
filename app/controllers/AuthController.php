@@ -226,6 +226,28 @@ class AuthController
             return;
         }
 
+        // Limiter les tentatives de connexion par session.
+        $now = time();
+
+        $attempts = $_SESSION['login_attempts'] ?? [];
+
+        $attempts = array_values(array_filter(
+            $attempts,
+            static fn ($time) => $time > $now - 300
+        ));
+
+        $_SESSION['login_attempts'] = $attempts;
+
+        if (count($attempts) >= 5) {
+            http_response_code(429);
+            header('Retry-After: ' . max(
+                1,
+                300 - ($now - min($attempts))
+            ));
+            echo 'Trop de tentatives. Veuillez patienter.';
+            return;
+        }
+
         $user = $this->userModel->findByEmail($email);
 
         if (
@@ -236,6 +258,7 @@ class AuthController
                 $user['mot_de_passe']
             )
         ) {
+            $_SESSION['login_attempts'][] = time();
             http_response_code(401);
             echo 'Identifiants incorrects.';
             return;
@@ -243,6 +266,7 @@ class AuthController
 
         // Renouveler l'identifiant de session
         session_regenerate_id(true);
+        unset($_SESSION['login_attempts']);
 
         // Enregistrer les informations de l'utilisateur
         $_SESSION['user_id'] = (int) $user['id'];
@@ -273,6 +297,18 @@ class AuthController
 
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
+        }
+
+        // Verifier le jeton CSRF avant la deconnexion.
+        $token = $_POST['csrf_token'] ?? '';
+
+        if (
+            !is_string($token) ||
+            empty($_SESSION['csrf_token']) ||
+            !hash_equals($_SESSION['csrf_token'], $token)
+        ) {
+            http_response_code(403);
+            exit('Jeton de securite invalide.');
         }
 
         // Supprimer les données de session

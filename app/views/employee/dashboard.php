@@ -51,6 +51,9 @@ $labels = [
         </a>
 
         <form action="/logout" method="POST">
+            <input type="hidden"
+                   name="csrf_token"
+                   value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             <button class="btn btn-outline-light">
                 Déconnexion
             </button>
