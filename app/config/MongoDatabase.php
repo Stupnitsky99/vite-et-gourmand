@@ -14,14 +14,34 @@ class MongoDatabase
     public static function getConnection(): Database
     {
         if (self::$database === null) {
-            $uri = getenv('MONGODB_URI')
-                ?: 'mongodb://127.0.0.1:27017';
+            $envPath = dirname(__DIR__, 2) . '/.env';
 
-            $databaseName = getenv('MONGODB_DATABASE')
-                ?: 'vite_et_gourmand';
+            if (!is_readable($envPath)) {
+                throw new RuntimeException(
+                    'Fichier .env introuvable.'
+                );
+            }
+
+            $config = parse_ini_file(
+                $envPath,
+                false,
+                INI_SCANNER_RAW
+            );
+
+            if ($config === false) {
+                throw new RuntimeException(
+                    'Impossible de lire le fichier .env.'
+                );
+            }
+
+            $uri = $config['MONGODB_URI']
+                ?? 'mongodb://127.0.0.1:27017';
+
+            $databaseName = $config['MONGODB_DATABASE']
+                ?? 'vite_et_gourmand';
 
             $client = new Client($uri, [
-                'serverSelectionTimeoutMS' => 3000
+                'serverSelectionTimeoutMS' => 5000
             ]);
 
             self::$database = $client->selectDatabase(
