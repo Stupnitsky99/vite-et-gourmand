@@ -32,6 +32,7 @@ class DeliveryService
             CURLOPT_CONNECTTIMEOUT => 5,
             CURLOPT_TIMEOUT => 12,
             CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_USERAGENT => 'ViteEtGourmand/1.0',
             CURLOPT_HTTPHEADER => [
                 'Accept: application/json'
             ]
