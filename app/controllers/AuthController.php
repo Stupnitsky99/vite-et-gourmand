@@ -157,7 +157,7 @@ class AuthController
     return match ($role) {
         'administrateur' => '/admin',
         'employe' => '/employe',
-        default => '/menus'
+        default => '/'
     };
 }
 
