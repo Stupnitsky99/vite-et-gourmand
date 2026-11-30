@@ -38,26 +38,35 @@ $cards = [
 
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark">
+<nav class="navbar navbar-dark bg-dark"
+     aria-label="Navigation espace administrateur">
 
-    <div class="container-fluid px-4">
+    <div class="container-fluid px-4 gap-3">
 
         <a class="navbar-brand" href="/admin">
             Vite &amp; Gourmand | Administration
         </a>
 
-        <form action="/logout" method="POST">
+        <div class="d-flex flex-wrap align-items-center gap-2">
 
-            <input type="hidden"
-                   name="csrf_token"
-                   value="<?= e($_SESSION['csrf_token']) ?>">
+            <a href="/" class="btn btn-outline-light">
+                Retour à l'accueil
+            </a>
 
-            <button type="submit"
-                    class="btn btn-outline-light">
-                Déconnexion
-            </button>
+            <form action="/logout" method="POST">
 
-        </form>
+                <input type="hidden"
+                       name="csrf_token"
+                       value="<?= e($_SESSION['csrf_token']) ?>">
+
+                <button type="submit"
+                        class="btn btn-outline-light">
+                    Déconnexion
+                </button>
+
+            </form>
+
+        </div>
 
     </div>
 
@@ -92,10 +101,6 @@ $cards = [
             Créer un employé
         </a>
 
-        <a href="/"
-           class="btn btn-outline-secondary">
-            Voir le site
-        </a>
 
     </div>
 
