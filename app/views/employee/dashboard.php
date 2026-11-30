@@ -43,23 +43,37 @@ $labels = [
 
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid px-4">
+<nav class="navbar navbar-dark bg-dark"
+     aria-label="Navigation espace employé">
+
+    <div class="container-fluid px-4 gap-3">
 
         <a class="navbar-brand" href="/employe">
-            Vite & Gourmand | Employé
+            Vite &amp; Gourmand | Employé
         </a>
 
-        <form action="/logout" method="POST">
-            <input type="hidden"
-                   name="csrf_token"
-                   value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-            <button class="btn btn-outline-light">
-                Déconnexion
-            </button>
-        </form>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+
+            <a href="/" class="btn btn-outline-light">
+                Retour à l'accueil
+            </a>
+
+            <form action="/logout" method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+
+                <button type="submit" class="btn btn-outline-light">
+                    Déconnexion
+                </button>
+
+            </form>
+
+        </div>
 
     </div>
+
 </nav>
 
 <main class="container-fluid px-4 py-5">
