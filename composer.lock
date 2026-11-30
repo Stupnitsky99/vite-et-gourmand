@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "16a3768bf5b353490dbfb040a465280c",
+    "content-hash": "d99470ac249a907e11b37159cfb16158",
     "packages": [
         {
             "name": "mongodb/mongodb",
