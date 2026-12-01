@@ -1,0 +1,10 @@
+{
+    "name": "vite-et-gourmand/application",
+    "description": "Application web de gestion et de commande de menus pour un service traiteur.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "mongodb/mongodb": "2.5.*",
+        "phpmailer/phpmailer": "^7.2"
+    }
+}

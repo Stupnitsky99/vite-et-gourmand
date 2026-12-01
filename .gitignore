@@ -1,0 +1,34 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+app/config/database.local.php
+app/config/secrets.php
+
+# Dependencies
+/vendor/
+
+# Logs
+*.log
+/logs/
+
+# Temporary files
+/tmp/
+/cache/
+
+# User uploads
+/public/uploads/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Testing
+/coverage/
+.phpunit.result.cache
+# Node.js dependencies
+/node_modules/
